@@ -40,6 +40,48 @@ if((month==12 && day>=22) || (month==1 && day<=19)) return 'الجدي ♑';
 if((month==1 && day>=20) || (month==2 && day<=18)) return 'الدلو ♒';
 return 'الحوت ♓';
 };
+const [showMetal, setShowMetal] = useState(false)
+const [metalMsg, setMetalMsg] = useState('')
+const [metalReply, setMetalReply] = useState('')
+const messagesEndRef = useRef(null)
+let mediaRecorder = null
+let audioChunks = []
+const ADMIN_ID = '00000000-0000-0000-0000-000000000000'
+// 1. حالة الاشتراك الملكي
+const [subscription, setSubscription] = useState({
+status: 'none', // none | gold | silver
+plan: null, // 'weekly' | 'monthly'
+startDate: null,
+endDate: null
+});
+// 2. حالة الزهقان والعداد
+const [daysLeft, setDaysLeft] = useState(0);
+// 3. دالة الدفع
+const subscribe = (plan) => {
+const days = plan === 'weekly'? 7 : 30;
+const price = plan ==='weekly'? 5 : 10;
+alert(`جارى الدفع ${price}$... اول 7 ايام مجانا 👑`)
+const start = new Date();
+const end = new Date();
+end.setDate(end.getDate() + days);
+setSubscription({status: 'gold', plan: plan, startDate: start, endDate: end})
+}
+// 4. فحص الانذار والزهقان
+useEffect(()=>{
+if(subscription.endDate){
+const now = new Date();
+const diff =subscription.endDate - now;
+const days = Math.ceil(diff / (1000*60*60*24));
+setDaysLeft(days > 0 ? days : 0);
+if(days <= 10 && days > 0 && subscription.status === 'gold'){
+setSubscription(prev => ({...prev, status: 'silver'}))
+alert('باقي 10 ايام! التاج اصبح فضي 🥈')
+}
+if(days <= 0 && subscription.status !== 'none'){
+setSubscription({status: 'none', plan: null, startDate: null, endDate: null})
+alert('انتهت الشارة. التاج اصبح فضي 🥈')
+}
+}
 useEffect(() => {
 supabase.auth.getSession().then(({ data: { session } }) => {
 if (session) {
@@ -587,6 +629,42 @@ title: badgeStatus === 'silver' ? `فاضل ${daysLeft} ايام` : ''
 What Singer= ماذا يغنى + بيغنى ايه + ماذا ارسل<br/>
 سجل حلمك او بعتلى ايه بالمصرى
 </p>
+<input style={s.input} placeholder="ايميلك او رقمك" value={email.phone} onChange={e=>setEmail(e.target.value)} />
+<input style={s.input} placeholder="باسووردك" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
+// زرار الدخول
+<button style={s.btn} onClick={async () => {
+if(!email){ alert('اكتب ايميلك يا امبراطور'); return }
+try {
+const { error } = await supabase.auth.signInWithPassword({email, password});
+if(error){ alert('الايميل او الباسورد غلط'); return; }
+} catch(e) { console.log('دخول اوفلاين'); }
+setUser({email: email});
+setPage('main');
+setActiveTab('chats');
+setIsLoggedIn(true);
+}}>دخول</button>
+<button style={s.btnOutline} onClick={async () => {
+let raw = email.trim();
+if(!raw){ alert('اكتب ايميلك او رقم تليفونك يا امبراطور'); return }
+if(!password || password.trim().length < 4){ alert('الباسورد لازم 4 حروف على الأقل'); return }
+let finalEmail = raw;
+if(raw.includes('@')){
+finalEmail = raw.toLowerCase();
+} else {
+let cleanPhone = raw.replace(/[\s\-\+]/g, '');
+if(cleanPhone.startsWith('20')) cleanPhone = cleanPhone.slice(2);
+if(cleanPhone.startsWith('0')) cleanPhone = cleanPhone.slice(1);
+finalEmail = cleanPhone + '@phone.com';
+}
+try {
+const { error } = await supabase.auth.signInWithPassword({email: finalEmail, password});
+await supabase.auth.signUp({email, password});
+} catch(e) {
+console.log('حساب اوفلاين');
+}
+setUser({email: email});
+setPage('create');
+setIsLoggedIn(true);
 <input style={s.input} placeholder="ايميلك او رقمك" value={email} onChange={e=>setEmail(e.target.value)} />
 <input style={s.input} placeholder="باسووردك" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
 <button style={s.btn} onClick={()=>supabase.auth.signInWithPassword({email,password})}>دخول</button>
