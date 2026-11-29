@@ -709,7 +709,7 @@ setZodiac(getZodiac(d.getDate(), d.getMonth()+1))
 <input style={s.input} placeholder="مثال: مدينة نصر" value={form.center || ''} onChange={e => handleChange('center', e.target.value)} />
 <span style={s.label}>10- انتقلت لمكان تانى؟</span>
 {(form.moved === 'محافظة' || form.moved === 'دولة أخرى') && (
-<input style={s.input} placeholder="لو انتقلت، فين دلوقتي؟" value={form.movedTo || ''} onChange={e => handleChange('movedTo', e.target.value)} />
+<input style={s.input} placeholder="لو انتقلت، فين دلوقتى؟" value={form.movedTo || ''} onChange={e => handleChange('movedTo', e.target.value)} />
 )}
 <select style={s.input} value={form.moved || ''} onChange={e => handleChange('moved', e.target.value)}>
 <option value="">اختر</option>
@@ -890,6 +890,11 @@ const renderChats = () => (
 <
 <div style={s.messages}>
 <div style={s.dateSep}>الجمعة 1 مايو 2026</div>
+{isBored &&
+<div style={{color:'gold', textAlign:'center', padding:10}}>
+يوووه هو انتو مبتزهقوش 😩 متنامو بقى زهقتونى الله 
+</div>
+}
 {messages.map(m=>(
 <div key={m.id} style={s.msgWrap}>
 <div style={s.msg}>
@@ -902,16 +907,16 @@ const renderChats = () => (
 <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginTop:5, fontSize:12}}>
 <div style={{display:'flex', alignItems:'center', gap:4}}>
 {m.status === 'sending' && <span style={{color:'gray', fontSize:14}}>✓</span>}
-{m.status === 'sent' && <span style={{color:'gray', fontSize:14}}>✓</span>}
-{m.status === 'delivered' && <span style={{color:'#53bdeb', fontSize:14}}>✓</span>}
-{m.status === 'read' && <span style={{color:'#53bdeb', fontSize:14}}>✓</span>}
+{m.status === 'sent' && <span style={{color:'gray', fontSize:14}}>✓✓</span>}
+{m.status === 'delivered' && <span style={{color:'#53bdeb', fontSize:14}}>✓✓</span>}
+{m.status === 'read' && <span style={{color:'#53bdeb', fontSize:14}}>✓✓</span>}
 {eyeState === 'delivered' && <span style={{fontSize:14}}>👀</span>}
 {eyeState === 'read' && <span style={{fontSize:14}}>😂</span>}
 {eyeState === 'failed' && <span style={{fontSize:14}}>😭</span>}
 {isBored && <span>🥱 العيون زهقت ونامت 😴</span>}
 <span>{m.time}</span>
 </div>
-<button style={s.transBtn}>ترجمة لغتى لهجتى</button>
+<button style={s.transBtn}>ترجمة لغتى لهجتى قريباً</button>
 </div>
 <div ref={messagesEndRef} />
 </div>
@@ -1009,7 +1014,8 @@ if(page==='main' && activeTab==='chats') return (
 <div style={{display:'flex', gap:10, alignItems:'center'}}>
 <span className="icon-anim" onClick={()=>playSound('call_icon')}>📞</span>
 <span className="icon-anim" onClick={()=>playSound('video_icon')}>🎬</span>
-<div style={s.m}>M</div>
+<div style={s.m} onClick={()=>setPage('settings')}>P</div>
+</div>
 </div>
 <div style={{textAlign:'center', flex:1}}>
 <div style={{display:'flex', alignItems:'center', justifyContent:'center', gap:5}}>
