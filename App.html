@@ -1,3 +1,19 @@
+import React, { useState, useEffect, useRef } from 'react'
+import { supabase } from './supabase'
+export default function App() {
+const [user, setUser] = useState(null)
+const[page, setPage]= useState('login')
+const [activeTab, setActiveTab] = useState('chats')
+const [email, setEmail] = useState('')
+const [password, setPassword] = useState('')
+const [messages, setMessages] = useState([])
+const [input, setInput] = useState('')
+const [isRecording, setIsRecording] = useState(false)
+const [soundsEnabled, setSoundsEnabled] = useState(false)
+const [sounds, setSounds] = useState({
+mic: '', recording: '', typing: '', send: '', open: '', fail: '', success: '',
+call_icon: '', video_icon: '', ringtone: '', notif_in: '', notif_out: ''
+})
 const [unlocked, setUnlocked] = useState(false);
 const [pass, setPass] = useState("");
 const SECRET = "تخ الملك"; // <-- غيرها لاى كلمة انت عايزها
@@ -8,8 +24,9 @@ const getZodiac = (dateStr) => {
 if(!dateStr) return '';
 const d = new Date(dateStr);
 const day = d.getDate();
-
+const getZodiac = (day, month) => {
 const month = d.getMonth() + 1;
+
 if((month==3 && day>=21) || (month==4 && day<=19)) return 'الحمل ♈';
 if((month==4 && day>=20) || (month==5 && day<=20)) return 'الثور ♉';
 if((month==5 && day>=21) || (month==6 && day<=20)) return 'الجوزاء ♊';
@@ -23,6 +40,191 @@ if((month==12 && day>=22) || (month==1 && day<=19)) return 'الجدي ♑';
 if((month==1 && day>=20) || (month==2 && day<=18)) return 'الدلو ♒';
 return 'الحوت ♓';
 };
+useEffect(() => {
+supabase.auth.getSession().then(({ data: { session } }) => {
+if (session) {
+setUser(session.user)
+setPage('main')
+setActiveTab('chats')
+}
+})
+}, [])
+// 1- العد التنازلي للشارة الذهبية
+const [goldBadgeTimer, setGoldBadgeTimer] = useState(60) // 60 ثانية للشارة
+useEffect(() => {
+const t = setInterval(() => {
+setGoldBadgeTimer(prev => prev > 0 ? prev - 1 : 0)
+}, 1000)
+return () => clearInterval(t)
+}, [])
+// 2- عداد المستخدمين
+const [onlineUsers, setOnlineUsers] = useState(1)
+// 3- حالات العيون
+const [eyeState, setEyeState] = useState('closed') // closed, blinking, crying, laughing, sleeping, yawning
+const [messageStatus, setMessageStatus] = useState('none') // none, sent, delivered, read
+// 4- السبيكة
+const [showGoldIngot, setShowGoldIngot] = useState(false)
+// الأصوات
+const playSound = (type) => {
+// هنحط هنا ملفات الصوت بعدين
+console.log('صوت:', type)
+// مثال: new Audio('/sounds/'+type+'.mp3').play()
+}
+// لما تبعت رسالة
+const sendMessage = () => {
+setMessageStatus('sent')
+setEyeState('blinking')
+playSound('send')
+// محاكاة عدم وصول الرسالة
+setTimeout(() => {
+setMessageStatus('failed')
+setEyeState('crying')
+playSound('cry')
+}, 2000)
+}
+// لما تعيد الإرسال والرسالة توصل
+const resendMessage = () => {
+setMessageStatus('delivered')
+setEyeState('laughing')
+playSound('laugh_wipe')
+setTimeout(() => {
+setEyeState('blinking')
+}, 2000)
+}
+// لما الرسالة تتفتح
+const onMessageRead = () => {
+setEyeState('open')
+playSound('open_eye')
+}
+// لو محدش فاتح - العيون تنام
+useEffect(() => {
+if (messageStatus === 'none' && onlineUsers <= 1) {
+const sleepTimer = setTimeout(() => {
+setEyeState('yawning')
+playSound('yawn')
+setTimeout(() => setEyeState('sleeping'), 2000)
+}, 10000) // بعد 10 ثواني من غير رسائل تنام
+return () => clearTimeout(sleepTimer)
+}
+}, [messageStatus, onlineUsers])
+// سقوط السبيكة
+const dropGoldIngot = () => {
+setShowGoldIngot(true)
+playSound('gold_drop') // صوت رنة الدهب
+setTimeout(() => setShowGoldIngot(false), 2000)
+}
+const loginEmail = email.includes('@') ? email : email + '@whatsinger.com';
+try {
+const { error } = await supabase.auth.signInWithOtp({ email: loginEmail });
+if(error) console.log('supabase غلط، بس هنكمل');
+} catch(e) { console.log('دخول اوفلاين'); }
+alert(' بعتنا الكود على الجيميل،او ابل او اكتب اي كود هنا عشان التجربة');
+setPage('verify');
+}
+const handleVerify = async (code) => {
+const { data, error } = await supabase.auth.verifyOtp({
+email: email,
+token: code,
+type: 'email'
+})
+if (error) return alert('الكود غلط')
+setUser(data.user)
+setPage('main')
+setActiveTab('chats')
+}
+const handleLogin = async () => {
+if (!email) return alert('اكتب الايميل يا امبراطور')
+const { error } = await supabase.auth.signInWithPassword({ email, password })
+if (error) return alert(error.message)
+setPage('main')
+setActiveTab('chats')
+}
+const handleSignup = async () => {
+if (!email || !password) return alert('اكتب الايميل والباسورد')
+const { data, error } = await supabase.auth.signUp({ email, password })
+if (error) return alert(error.message)
+setUser(data.user)
+setPage('main')
+setActiveTab('chats')
+}
+// توحيد الدخول - خانة واحدة
+const getLoginEmail = () => {
+if(!email) return null;
+return email.includes('@') ? email : email + '@whatsinger.com';
+}
+const handleVerify = async (code) => {
+if(!code) return alert('اكتب الكود يا امبراطور');
+// للتجربة: أي كود بيعدي، و supabase هيفضل موجود
+const loginEmail = getLoginEmail();
+try {
+await supabase.auth.verifyOtp({ email: loginEmail, token: code, type: 'email' });
+} catch(e) {}
+setUser({ email: loginEmail });
+setPage('main');
+setActiveTab('chats');
+}
+const handleLogin = async () => {
+if(!email) return alert('اكتب الايميل يا امبراطور يا امبراطور');
+const loginEmail = getLoginEmail();
+try {
+await supabase.auth.signInWithPassword({ email: loginEmail, password: password || '123456' });
+} catch(e) {}
+setPage('main');
+setActiveTab('chats');
+}
+const handleSignup = async () => {
+if(!email || !password) return alert('اكتب الايميل والباسورد');
+const loginEmail = getLoginEmail();
+try {
+const { data } = await supabase.auth.signUp({ email: loginEmail, password });
+if(data?.user) setUser(data.user);
+} catch(e) {}
+setUser({ email: loginEmail });
+setPage('main');
+setActiveTab('chats');
+}
+// الدخول بالرقم هو الأساسي - هنزود مش هنغير
+const handlePhoneAuth = async () => {
+if (!form?.phone || !form?.password) return alert('اكتب رقم الهاتف والباسورد يا امبراطور')
+// لو كتب اسمه بس، نكملها احنا
+const fakeEmail = form.phone + '@whatsinger.com'
+// جرب دخول الأول
+let { error } = await supabase.auth.signInWithPassword({ email: fakeEmail, password: form.password })
+// لو ملهوش حساب، اعمله حساب جديد بنفس الرقم
+if (error) {
+const { data, error: signError } = await supabase.auth.signUp({ email: fakeEmail, password: form.password })
+if (signError) return alert(signError.message)
+setUser(data.user)
+}
+setPage('main')
+setActiveTab('chats')
+}
+// لو كتب اسمه في الايميل، نكمله احنا
+const getEmailFinal = () => {
+if (!email) return ''
+if (email.includes('@')) return email
+return email + '@whatsinger.com'
+}
+const handleCreate = handlePhoneAuth
+const [ isAdmin, setIsAdmin] = useState(false)
+const [showCreate, setShowCreate] = useState(false)
+const [ messageCount, setMessageCount] = useState(0)
+const [ isBored, setIsBored] = useState(false)
+const [ appCode, setAppCode] = useState('<h1>مرحبا</h1>')
+const [form, setForm] = useState({ 
+name: 'راجاف الحسينى', 
+password: '', 
+phone: '', 
+whatsingerEmail: 'rajafelhossine@whatsinger.com', 
+gmail: '', 
+birthDate: '1987-07-14' 
+})
+useEffect(()=>{
+if(messageCount > 50){
+setIsBored(true);
+setTimeout(()=>setIsBored(false), 5000);
+}
+}, [messageCount])
 
 <style>{`@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }`}</style>
 @keyframes glow {
