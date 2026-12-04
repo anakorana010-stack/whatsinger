@@ -17,25 +17,25 @@ call_icon: '', video_icon: '', ringtone: '', notif_in: '', notif_out: ''
 const  [ unlocked , setUnlocked ] = useState ( false ) ;
 const  [ pass , setPass ] = useState ( "" ) ;
 const  SECRET = "تخ الملك" ; // <-- غيرها لاى كلمة تريدها
-const  getZodiac = ( dateStr ) => {
-إذا لم يكن التاريخ ( dateStr )  صحيحًا، فسيتم إرجاع سلسلة فارغة  ('') .
-const  d = new Date ( dateStr ) ;
-const  day = d.getDate ( ) ;
-const  getZodiac = ( day , month ) => {
-const  month = d.getMonth ( ) + 1 ;
-if ( ( شهر== 3 && يوم>= 21 ) || ( شهر== 4 && يوم<= 19 ) )  return  'الحمل ♈' ;
-إذا ( ( الشهر== 4 && يوم>= 20 ) || ( الشهر== 5 && يوم<= 20 ) )  return  'الثور ♉' ;
-if ( ( شهر== 5 && يوم>= 21 ) || ( شهر== 6 && يوم<= 20 ) )  return  'الجوزاء ♊' ;
-إذا ( ( الشهر== 6 && يوم>= 21 ) || ( الشهر== 7 && يوم<= 22 ) )  return  'السرطان ♋' ;
-إذا ( ( الشهر== 7 && يوم>= 23 ) || ( الشهر== 8 && يوم<= 22 ) )  return  'الأسد ♌' ;
-if ( ( شهر== 8 && يوم>= 23 ) || ( شهر== 9 && يوم<= 22 ) )  return  'العذراء ♍' ;
-إذا ( ( الشهر== 9 && يوم>= 23 ) || ( الشهر== 10 && يوم<= 22 ) )  return  'الميزان ♎' ;
-if((month==10 && day>=23) || (month==11 && day<=21)) return 'العقرب ♏';
-if((month==11 && day>=22) || (month==12 && day<=21)) return 'القوس ♐';
-if((month==12 && day>=22) || (month==1 && day<=19)) return 'الجدي ♑';
-if((month==1 && day>=20) || (month==2 && day<=18)) return 'الدلو ♒';
-return 'الحوت ♓';
-};
+const getZodiac = (dateStr) => {
+if (!dateStr) return ''
+const d = new Date(dateStr)
+if (isNaN(d)) return ''
+const day = d.getDate()
+const month = d.getMonth() + 1
+if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return 'الحمل ♈'
+if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return 'الثور ♉'
+if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return 'الجوزاء ♊'
+if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return 'السرطان ♋'
+if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return 'الأسد ♌'
+if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return 'العذراء ♍'
+if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return 'الميزان ♎'
+if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return 'العقرب ♏'
+if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return 'القوس ♐'
+if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return 'الجدي ♑'
+if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 'الدلو ♒'
+return 'الحوت ♓'
+}
 const [showMetal, setShowMetal] = useState(false)
 const [metalMsg, setMetalMsg] = useState('')
 const [metalReply, setMetalReply] = useState('')
