@@ -36,6 +36,47 @@ modal:{position:'fixed',top:0,left:0,right:0,bottom:0,background:'rgba(0,0,0,0.8
 modalContent:{padding:20,borderRadius:12,border:'3px solid',width:'90%',maxWidth:400},
 transBtn:{background:'transparent',border:'none',color:'#000',textDecoration:'underline',cursor:'pointer'}
 }
+const c = { bg: '#000', card: '#000', main: '#FFD700', text: '#FFD700' }
+const sKing = {
+bottomNavKing: {
+position: 'fixed',
+bottom: 0,
+width: '100%',
+display: 'flex',
+justifyContent: 'space-around',
+background: 'linear-gradient(180deg, #FFD700 0%, #FFA500 100%)',
+borderTop: '3px solid #B8860B',
+padding: '8px 0',
+boxShadow: '0 -4px 20px rgba(255, 215, 0, 0.5)'
+},
+bottomNavQueen: {
+position: 'fixed',
+bottom: 0,
+width: '100%',
+display: 'flex',
+justifyContent: 'space-around',
+background: 'linear-gradient(180deg, #FFB6C1 0%, #FF69B4 100%)',
+borderTop: '3px solid #FF1493',
+padding: '8px 0',
+boxShadow: '0 -4px 20px rgba(255, 182, 193, 0.5)'
+},
+navBtn: {
+background: 'transparent',
+border: 'none',
+color: '#8B4513',
+fontSize: '12px',
+fontWeight: 'bold',
+padding: '6px 12px',
+borderRadius: '12px',
+cursor: 'pointer'
+},
+navActive: {
+background: 'linear-gradient(180deg, #FFF8DC 0%, #FFD700 100%)',
+color: '#000',
+boxShadow: '0 0 15px rgba(255, 215, 0, 0.8)',
+border: '2px solid #B8860B'
+}
+}
 export default function App() {
 const [user, setUser] = useState(null)
 const[page, setPage]= useState('login')
@@ -550,8 +591,6 @@ call_icon: '', video_icon: '', ringtone: '', notif_in: '', notif_out: ''
 const [isAdmin, setIsAdmin] = useState(false)
 const [appCode, setAppCode] = useState('<h1>مرحبا</h1>')
 const updateAppCode = (code) => setAppCode(code)
-}
-const c = { bg: '#000', card: '#000', main: '#FFD700', text: '#FFD700' }
 const [showMetal, setShowMetal] = useState(false)
 const [metalMsg, setMetalMsg] = useState('')
 const [metalReply, setMetalReply] = useState('')
@@ -827,46 +866,6 @@ return (
 )
 }
 // ستايلات القصر الملكى - حط ده تحت الـ return على طول
-const sKing = {
-bottomNavKing: {
-position: 'fixed',
-bottom: 0,
-width: '100%',
-display: 'flex',
-justifyContent: 'space-around',
-background: 'linear-gradient(180deg, #FFD700 0%, #FFA500 100%)',
-borderTop: '3px solid #B8860B',
-padding: '8px 0',
-boxShadow: '0 -4px 20px rgba(255, 215, 0, 0.5)'
-},
-bottomNavQueen: {
-position: 'fixed',
-bottom: 0,
-width: '100%',
-display: 'flex',
-justifyContent: 'space-around',
-background: 'linear-gradient(180deg, #FFB6C1 0%, #FF69B4 100%)',
-borderTop: '3px solid #FF1493',
-padding: '8px 0',
-boxShadow: '0 -4px 20px rgba(255, 182, 193, 0.5)'
-},
-navBtn: {
-background: 'transparent',
-border: 'none',
-color: '#8B4513',
-fontSize: '12px',
-fontWeight: 'bold',
-padding: '6px 12px',
-borderRadius: '12px',
-cursor: 'pointer'
-},
-navActive: {
-background: 'linear-gradient(180deg, #FFF8DC 0%, #FFD700 100%)',
-color: '#000',
-boxShadow: '0 0 15px rgba(255, 215, 0, 0.8)',
-border: '2px solid #B8860B'
-}
-}
 </div>
 </div>
 ) // قفلنا return بتاع settings
