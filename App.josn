@@ -1,4 +1,4 @@
-نهايهimport React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from './supabase'
 export default function App() {
 const [user, setUser] = useState(null)
@@ -26,7 +26,6 @@ const  d = new Date ( dateStr ) ;
 const  day = d.getDate ( ) ;
 const  getZodiac = ( day , month ) => {
 const  month = d.getMonth ( ) + 1 ;
-
 if ( ( شهر== 3 && يوم>= 21 ) || ( شهر== 4 && يوم<= 19 ) )  return  'الحمل ♈' ;
 إذا ( ( الشهر== 4 && يوم>= 20 ) || ( الشهر== 5 && يوم<= 20 ) )  return  'الثور ♉' ;
 if ( ( شهر== 5 && يوم>= 21 ) || ( شهر== 6 && يوم<= 20 ) )  return  'الجوزاء ♊' ;
