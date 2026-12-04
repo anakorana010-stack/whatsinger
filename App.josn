@@ -1,6 +1,41 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from './supabase'
 import CryptoJS from 'crypto-js'
+const s = {
+page:{minHeight:'100vh',display:'flex',flexDirection:'column',fontFamily:'Cairo',color:'#FFD700'},
+logo:{fontSize:32,fontWeight:900,textAlign:'center',padding:20},
+input:{width:'100%',padding:12,margin:'8px 0',background:'#000',border:'2px solid #FFD700',borderRadius:8,color:'#FFD700',outline:'none'},
+label:{color:'#FFD700',fontWeight:700,fontSize:14,display:'block',marginTop:10},
+btn:{width:'100%',padding:12,background:'#FFD700',border:'none',borderRadius:8,fontWeight:900,cursor:'pointer',margin:'5px 0'},
+btnOutline:{width:'100%',padding:12,background:'transparent',border:'2px solid #FFD700',borderRadius:8,color:'#FFD700',cursor:'pointer'},
+header:{display:'flex',alignItems:'center',padding:10,color:'#000',borderBottom:'3px solid'},
+m:{width:35,height:35,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:900,color:'#fff'},
+msg:{
+padding:14,
+borderRadius:20,
+maxWidth:'85%',
+fontWeight:700,
+color:'#000',
+// دهن السبيكة الدهب الملكى
+background:'linear-gradient(135deg, #FFD700 0% 20%, #FFA500 40% 60%, #FFD700 80% 100%)',
+border:'3px solid #B8860B',
+boxShadow:'0 0 25px rgba(255,215,0,0.8), inset 0 0 15px rgba(255,255,255,0.4)',
+textShadow:'0 1px 2px rgba(0,0,0,0.3)',
+position:'relative',
+overflow:'hidden'
+},
+inputBar:{position:'fixed',bottom:50,left:0,right:0,display:'flex',alignItems:'center',gap:10,padding:10,borderTop:'3px solid'},
+inputChat:{flex:1,padding:10,background:'#2A2A2A',border:'2px solid',borderRadius:20,color:'#FFD700',outline:'none'},
+iconBtn:{width:40,height:40,borderRadius:'50%',border:'none',cursor:'pointer'},
+send:{width:40,height:40,borderRadius:'50%',border:'none',cursor:'pointer'},
+control:{position:'fixed',bottom:95,left:0,right:0,display:'flex',gap:5,padding:10,borderTop:'2px solid'},
+ctrlBtn:{flex:1,padding:8,border:'none',borderRadius:8,fontWeight:900,color:'#000'},
+warn:{flex:1,padding:8,background:'#FFA500',border:'none',borderRadius:8,fontWeight:900},
+footer:{position:'fixed',bottom:0,left:0,right:0,padding:10,textAlign:'center',fontWeight:900,color:'#000'},
+modal:{position:'fixed',top:0,left:0,right:0,bottom:0,background:'rgba(0,0,0,0.8)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:1000},
+modalContent:{padding:20,borderRadius:12,border:'3px solid',width:'90%',maxWidth:400},
+transBtn:{background:'transparent',border:'none',color:'#000',textDecoration:'underline',cursor:'pointer'}
+}
 export default function App() {
 const [user, setUser] = useState(null)
 const[page, setPage]= useState('login')
@@ -1140,39 +1175,4 @@ const renderBottomNav = () => (
 </button>
 </div>
 )
-const s = {
-page:{minHeight:'100vh',display:'flex',flexDirection:'column',fontFamily:'Cairo',color:'#FFD700'},
-logo:{fontSize:32,fontWeight:900,textAlign:'center',padding:20},
-input:{width:'100%',padding:12,margin:'8px 0',background:'#000',border:'2px solid #FFD700',borderRadius:8,color:'#FFD700',outline:'none'},
-label:{color:'#FFD700',fontWeight:700,fontSize:14,display:'block',marginTop:10},
-btn:{width:'100%',padding:12,background:'#FFD700',border:'none',borderRadius:8,fontWeight:900,cursor:'pointer',margin:'5px 0'},
-btnOutline:{width:'100%',padding:12,background:'transparent',border:'2px solid #FFD700',borderRadius:8,color:'#FFD700',cursor:'pointer'},
-header:{display:'flex',alignItems:'center',padding:10,color:'#000',borderBottom:'3px solid'},
-m:{width:35,height:35,borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:900,color:'#fff'},
-msg:{
-padding:14,
-borderRadius:20,
-maxWidth:'85%',
-fontWeight:700,
-color:'#000',
-// دهن السبيكة الدهب الملكى
-background:'linear-gradient(135deg, #FFD700 0% 20%, #FFA500 40% 60%, #FFD700 80% 100%)',
-border:'3px solid #B8860B',
-boxShadow:'0 0 25px rgba(255,215,0,0.8), inset 0 0 15px rgba(255,255,255,0.4)',
-textShadow:'0 1px 2px rgba(0,0,0,0.3)',
-position:'relative',
-overflow:'hidden'
-},
-inputBar:{position:'fixed',bottom:50,left:0,right:0,display:'flex',alignItems:'center',gap:10,padding:10,borderTop:'3px solid'},
-inputChat:{flex:1,padding:10,background:'#2A2A2A',border:'2px solid',borderRadius:20,color:'#FFD700',outline:'none'},
-iconBtn:{width:40,height:40,borderRadius:'50%',border:'none',cursor:'pointer'},
-send:{width:40,height:40,borderRadius:'50%',border:'none',cursor:'pointer'},
-control:{position:'fixed',bottom:95,left:0,right:0,display:'flex',gap:5,padding:10,borderTop:'2px solid'},
-ctrlBtn:{flex:1,padding:8,border:'none',borderRadius:8,fontWeight:900,color:'#000'},
-warn:{flex:1,padding:8,background:'#FFA500',border:'none',borderRadius:8,fontWeight:900},
-footer:{position:'fixed',bottom:0,left:0,right:0,padding:10,textAlign:'center',fontWeight:900,color:'#000'},
-modal:{position:'fixed',top:0,left:0,right:0,bottom:0,background:'rgba(0,0,0,0.8)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:1000},
-modalContent:{padding:20,borderRadius:12,border:'3px solid',width:'90%',maxWidth:400},
-transBtn:{background:'transparent',border:'none',color:'#000',textDecoration:'underline',cursor:'pointer'}
-}
 }
