@@ -305,15 +305,14 @@ style={{position:'absolute', right:10, top:'50%', transform:'translateY(-50%)', 
 </div>
 <button onClick={()=> {
 if(pass === SECRET) {
-sounds.goldDrop.play(); // صوت الفلوس يا ملك
+sounds.goldDrop.play();
 setUnlocked(true);
-else {
+} else {
 alert('غلط يا ملك 😂')
 document.body.style.animation = 'shake 0.5s';
 setTimeout(()=> document.body.style.animation = '', 500);
 }
 }} style={{padding:'10px 20px'}}>دخول</button>
-export default function App() {
 const [user, setUser] = useState(null)
 const[currentPage,setCurrentPage] = useState('login')
 const [activeTab, setActiveTab] = useState('chats')
