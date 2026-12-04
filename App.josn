@@ -865,10 +865,6 @@ return (
 </div>
 )
 }
-// ستايلات القصر الملكى - حط ده تحت الـ return على طول
-</div>
-</div>
-) // قفلنا return بتاع settings
 // صفحة الخصوصية - بعد ما settings قفلت
 if(currentPage==='privacy') return (
 <div style={{...s.page, background:c.bg}}>
