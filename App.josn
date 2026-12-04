@@ -525,18 +525,9 @@ if(data?.user) setUser(data.user);
 setUser({ email: fakeEmail });
 setCurrentPage('main');
 };
-const [messages, setMessages] = useState([])
-const [input, setInput] = useState('')
 const [badgeStatus, setBadgeStatus] = useState('none')
 const [daysLeft, setDaysLeft] = useState(0)
-// 1. حالة الاشتراك الملكى
 const [subscription, setSubscription] = useState({
-status: 'none',
-plan: null,
-startDate: null,
-endDate: null
-});
-// 3. دالة الدفع
 const subscribe = (plan) => {
 const days = plan === 'weekly'? 7 : 30;
 const price = plan ==='weekly'? 5 : 10;
