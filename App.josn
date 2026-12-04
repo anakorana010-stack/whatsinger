@@ -160,32 +160,6 @@ if(error) console.log('supabase غلط، بس هنكمل');
 alert(' بعتنا الكود على الجيميل،او ابل او اكتب اي كود هنا عشان التجربة');
 setPage('verify');
 }
-const handleVerify = async (code) => {
-const { data, error } = await supabase.auth.verifyOtp({
-email: email,
-token: code,
-type: 'email'
-})
-if (error) return alert('الكود غلط')
-setUser(data.user)
-setPage('main')
-setActiveTab('chats')
-}
-const handleLogin = async () => {
-if (!email) return alert('اكتب الايميل يا امبراطور')
-const { error } = await supabase.auth.signInWithPassword({ email, password })
-if (error) return alert(error.message)
-setPage('main')
-setActiveTab('chats')
-}
-const handleSignup = async () => {
-if (!email || !password) return alert('اكتب الايميل والباسورد')
-const { data, error } = await supabase.auth.signUp({ email, password })
-if (error) return alert(error.message)
-setUser(data.user)
-setPage('main')
-setActiveTab('chats')
-}
 // توحيد الدخول - خانة واحدة
 const getLoginEmail = () => {
 if(!email) return null;
