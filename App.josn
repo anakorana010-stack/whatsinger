@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { supabase } from './supabase'
+import CryptoJS from 'crypto-js'
 export default function App() {
 const [user, setUser] = useState(null)
 const[page, setPage]= useState('login')
@@ -694,7 +695,7 @@ value={form.phone} onChange={e => handleChange('phone', e.target.value)} />
 <input type="date" onChange={(e)=>{
 const d = new Date(e.target.value)
 setBirthDate(e.target.value)
-setZodiac(getZodiac(d.getDate(), d.getMonth()+1))
+setZodiac(getZodiac(e.target.value))
 }} />
 <div style={{color:'#FFD700', textAlign:'center', margin:'10px 0', fontWeight:700}}>برجك: {zodiac}</div>
 <span style={s.label}>7- المهنة</span>
@@ -997,7 +998,7 @@ setIsRecording ( false )
 }
 }
 const  stopAudioRecord = ( ) => {
-إذا كان ( mediaRecorder && isRecording ) {
+if (mediaRecorder && isRecording) {
 MediaRecorder.stop ( )​
 setIsRecording ( false )
 mediaRecorder.stream.getTracks().forEach(track => track.stop())
