@@ -273,13 +273,8 @@ setIsBored(true);
 setTimeout(()=>setIsBored(false), 5000);
 }
 }, [messageCount])
-<style>{`@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }`}</style>
-@keyframes glow {
-0% { text-shadow: 0 0 10px #FFD700; }
-50% { text-shadow: 0 0 25px #FFD700, 0 0 40px #FFA500; } 
-100% { text-shadow: 0 0 10px #FFD700; }
-}
-`}</style>
+<style>{`@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
+@keyframes glow { 0% { text-shadow: 0 0 10px #FFD700; } 50% { text-shadow: 0 0 25px #FFD700, 0 0 40px #FFA500; } 100% { text-shadow: 0 0 10px #FFD700; } }`}</style>
 if (!unlocked) return (
 <div style={{display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', height:'100vh', gap:12}}>
 <div style={{textAlign:'center', marginBottom:12, animation:'glow 2s infinite'}}>
@@ -288,7 +283,7 @@ if (!unlocked) return (
 </h1>
 </div>
 <h2>🔒 قفل الملك "تخ"</h2>
-<inpu<div style={{position:'relative', width:'100%'}}>
+<div style={{position:'relative', width:'100%'}}>
 <input 
 type={showPass ? 'text' : 'password'} 
 placeholder="اكتب الباسورد ياامبراطور..." 
@@ -313,6 +308,8 @@ document.body.style.animation = 'shake 0.5s';
 setTimeout(()=> document.body.style.animation = '', 500);
 }
 }} style={{padding:'10px 20px'}}>دخول</button>
+</div>
+)
 const [user, setUser] = useState(null)
 const[currentPage,setCurrentPage] = useState('login')
 const [activeTab, setActiveTab] = useState('chats')
