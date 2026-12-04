@@ -17,9 +17,6 @@ call_icon: '', video_icon: '', ringtone: '', notif_in: '', notif_out: ''
 const  [ unlocked , setUnlocked ] = useState ( false ) ;
 const  [ pass , setPass ] = useState ( "" ) ;
 const  SECRET = "تخ الملك" ; // <-- غيرها لاى كلمة تريدها
-import  CryptoJS  from  'crypto-js'  // قفل ملكى للرسايل
-import  React , {  useState , useEffect , useRef  }  from  'react'
-import  {  supabase  }  from  './supabase'
 const  getZodiac = ( dateStr ) => {
 إذا لم يكن التاريخ ( dateStr )  صحيحًا، فسيتم إرجاع سلسلة فارغة  ('') .
 const  d = new Date ( dateStr ) ;
