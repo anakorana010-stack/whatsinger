@@ -351,11 +351,7 @@ setTimeout(()=> document.body.style.animation = '', 500);
 }} style={{padding:'10px 20px'}}>دخول</button>
 </div>
 )
-const [user, setUser] = useState(null)
 const[currentPage,setCurrentPage] = useState('login')
-const [activeTab, setActiveTab] = useState('chats')
-const [eyeState, setEyeState] = useState('normal')
-const [isBored, setIsBored] = useState(false)
 const [lastActivity, setLastActivity] = useState(Date.now())
 // العيون بتزهق لو محدش بعت رسالة لمدة 30 ثانية
 useEffect(() => {
