@@ -86,11 +86,6 @@ const [password, setPassword] = useState('')
 const [messages, setMessages] = useState([])
 const [input, setInput] = useState('')
 const [isRecording, setIsRecording] = useState(false)
-const [soundsEnabled, setSoundsEnabled] = useState(false)
-const [sounds, setSounds] = useState({
-mic: '', recording: '', typing: '', send: '', open: '', fail: '', success: '',
-call_icon: '', video_icon: '', ringtone: '', notif_in: '', notif_out: ''
-})
 const  [ unlocked , setUnlocked ] = useState ( false ) ;
 const  [ pass , setPass ] = useState ( "" ) ;
 const  SECRET = "تخ الملك" ; // <-- غيرها لاى كلمة تريدها
