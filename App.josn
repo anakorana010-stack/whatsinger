@@ -480,8 +480,6 @@ playSound('fail')
 }
 setGeneratingDream(false)
 }
-const [email, setEmail] = useState('')
-const [password, setPassword] = useState('')
 // صفحة انشاء الحساب - فورم الـ 14 خانة
 const [form, setForm] = useState({
 name: '',
@@ -566,7 +564,6 @@ ringtone: 'https://انسخ_الرابط_بتاعك_هنا.mp3', // رنة ال�
 recording: '', typing: '', send: '', open: '', fail: '', success: '',
 call_icon: '', video_icon: '', ringtone: '', notif_in: '', notif_out: ''
 });
-const [isAdmin, setIsAdmin] = useState(false)
 const updateAppCode = (code) => setAppCode(code)
 const messagesEndRef = useRef(null)
 let mediaRecorder = null
