@@ -547,7 +547,6 @@ alert('انتهت الشارة. التاج اصبح فضى 🥈')
 }
 }
 }, [subscription])
-const [isRecording, setIsRecording] = useState(false)
 const [showPass,setShowPass] = useState(false);
 const [soundsEnabled, setSoundsEnabled] = useState(true)
 const [sounds, setSounds] = useState({
@@ -568,11 +567,7 @@ recording: '', typing: '', send: '', open: '', fail: '', success: '',
 call_icon: '', video_icon: '', ringtone: '', notif_in: '', notif_out: ''
 });
 const [isAdmin, setIsAdmin] = useState(false)
-const [appCode, setAppCode] = useState('<h1>مرحبا</h1>')
 const updateAppCode = (code) => setAppCode(code)
-const [showMetal, setShowMetal] = useState(false)
-const [metalMsg, setMetalMsg] = useState('')
-const [metalReply, setMetalReply] = useState('')
 const messagesEndRef = useRef(null)
 let mediaRecorder = null
 let audioChunks = []
