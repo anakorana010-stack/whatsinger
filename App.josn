@@ -526,8 +526,6 @@ setUser({ email: fakeEmail });
 setCurrentPage('main');
 };
 const [badgeStatus, setBadgeStatus] = useState('none')
-const [daysLeft, setDaysLeft] = useState(0)
-const [subscription, setSubscription] = useState({
 const subscribe = (plan) => {
 const days = plan === 'weekly'? 7 : 30;
 const price = plan ==='weekly'? 5 : 10;
