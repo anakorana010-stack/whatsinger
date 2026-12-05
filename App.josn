@@ -765,7 +765,7 @@ setZodiac(getZodiac(e.target.value))
 </select>
 <span style={s.label}>14- الكنية / اللقب</span>
 <input style={s.input} placeholder="مثال: أبو محمد" value={form.nickname || ''} onChange={e => handleChange('nickname', e.target.value)} />
-<button style={s.btnOutline} onClick={()=>setPage('main')}>تخطى - أكمل بعدين</button>
+<button onClick={()=>setCurrentPage('main')}>تخطى - أكمل بعدين</button>
 <button style={s.btn} onClick={handleCreate}>إنشاء الحساب وإرسال الرمز 🚀</button>
 </div>
 </div>
