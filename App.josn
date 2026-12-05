@@ -522,11 +522,11 @@ if(signError) return alert(signError.message);
 if(data?.user) setUser(data.user);
 }
 } catch(e) {}
-526: const newAcc = { email: fakeEmail, name: form.name || fakeEmail, phone: form.phone };
-527: setUser(newAcc);
-528: const exists = savedAccounts.find(a => a.email === fakeEmail);
-529: if(!exists) saveAccounts([...savedAccounts, newAcc]);
-530: setCurrentPage('main');
+const newAcc = { email: fakeEmail, name: form.name || fakeEmail, phone: form.phone };
+setUser(newAcc);
+const exists = savedAccounts.find(a => a.email === fakeEmail);
+if(!exists) saveAccounts([...savedAccounts, newAcc]);
+setCurrentPage('main');
 const [badgeStatus, setBadgeStatus] = useState('none')
 const subscribe = (plan) => {
 const days = plan === 'weekly'? 7 : 30;
