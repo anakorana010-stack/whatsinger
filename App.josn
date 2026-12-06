@@ -416,6 +416,7 @@ playSound('fail')
 // supabase.from('bans').insert({user_id: hackerId, reason: 'محاولة اختراق'})
 return true // ممنوع يتبعت
 }
+}
 // 10. States التعديل والترجمة والالوان والنار
 const [editingMsgId, setEditingMsgId] = useState(null) // بنعدل رسالة رقم كام
 const [editText, setEditText] = useState('')
@@ -574,6 +575,7 @@ const map = {send:'goldDrop', cry:'eyeCry', laugh_wipe:'eyeLaugh', open_eye:'eye
 const realName = map[name] || name
 if(!sounds[realName]) return
 new Audio(sounds[realName]).play().catch(()=>{})
+}
 }
 const askMetal = async () => {
 if(!metalMsg.trim()) return
