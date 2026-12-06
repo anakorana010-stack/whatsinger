@@ -271,6 +271,7 @@ setShowGoldIngot(true)
 playSound('gold_drop') // صوت رنة الدهب
 setTimeout(() => setShowGoldIngot(false), 2000)
 }
+const sendOtp = async () => {
 const loginEmail = email.includes('@') ? email : email + '@whatsinger.com';
 try {
 const { error } = await supabase.auth.signInWithOtp({ email: loginEmail });
