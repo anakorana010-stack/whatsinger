@@ -162,6 +162,14 @@ return 'الحوت ♓'
 const [showMetal, setShowMetal] = useState(false)
 const [metalMsg, setMetalMsg] = useState('')
 const [metalReply, setMetalReply] = useState('')
+const [verifyCode, setVerifyCode] = useState('')
+const realCode = '1234'
+const [birthDate, setBirthDate] = useState('')
+const [isAdmin, setIsAdmin] = useState(false)
+const [isBored, setIsBored] = useState(false)
+const [messageCount, setMessageCount] = useState(0)
+const [error, setError] = useState('')
+const [pendingVerifications, setPendingVerifications] = useState([])
 const messagesEndRef = useRef(null)
 let mediaRecorder = null
 let audioChunks = []
