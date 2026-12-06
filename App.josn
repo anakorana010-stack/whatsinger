@@ -87,6 +87,15 @@ const saveAccounts = (list) => {
 setSavedAccounts(list)
 localStorage.setItem('whatsinger_accounts', JSON.stringify(list))
 }
+// حفظ حساب جوجل / آبل في قايمة الحسابات - الخطوة 3
+const saveAccountToList = (u) => {
+if(!u?.email) return
+const current = JSON.parse(localStorage.getItem('whatsinger_accounts') || '[]')
+const exists = current.find(a => a.email === u.email)
+if(exists) return
+const newAcc = { email: u.email, name: u.user_metadata?.full_name || u.user_metadata?.name || u.email, provider: 'google/apple' }
+saveAccounts([...current, newAcc])
+}
 const switchAccount = (acc) => {
 setUser(acc)
 setEmail(acc.email || '')
@@ -175,6 +184,7 @@ useEffect(() => {
 supabase.auth.getSession().then(({ data: { session } }) => {
 if (session) {
 setUser(session.user)
+saveAccountToList(session.user)
 setPage('main')
 setActiveTab('chats')
 }
