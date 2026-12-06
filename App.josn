@@ -87,20 +87,39 @@ const saveAccounts = (list) => {
 setSavedAccounts(list)
 localStorage.setItem('whatsinger_accounts', JSON.stringify(list))
 }
-// حفظ حساب جوجل / آبل في قايمة الحسابات - الخطوة 3
-const saveAccountToList = (u) => {
-if(!u?.email) return
-const current = JSON.parse(localStorage.getItem('whatsinger_accounts') || '[]')
-const exists = current.find(a => a.email === u.email)
-if(exists) return
-const newAcc = { email: u.email, name: u.user_metadata?.full_name || u.user_metadata?.name || u.email, provider: 'google/apple' }
-saveAccounts([...current, newAcc])
-}
-const switchAccount = (acc) => {
-setUser(acc)
+// تبديل حقيقي وآمن - من غير مسح الشاتات
+const switchAccount = async (acc) => {
+if(acc.email === user?.email) return
+saveChatsForUser(user?.email, messages)
+await supabase.auth.signOut()
+setMessages([])
+setUser(null)
 setEmail(acc.email || '')
-setCurrentPage('main')
-setPage('main')
+setPassword('')
+if(acc.provider === 'google/apple') {
+setCurrentPage('create')
+setPage('login')
+alert('دوس Continue with Google أو Apple عشان تكمل دخول ' + acc.email)
+} else {
+setCurrentPage('login')
+setPage('login')
+}
+// حفظ شاتات كل حساب لوحده - من غير مسح
+const saveChatsForUser = (emailToSave, chats) => {
+if(!emailToSave) return
+localStorage.setItem('whatsinger_chats_' + emailToSave, JSON.stringify(chats || []))
+}
+const loadChatsForUser = (emailToLoad) => {
+if(!emailToLoad) return []
+try { return JSON.parse(localStorage.getItem('whatsinger_chats_' + emailToLoad) || '[]') } catch { return [] }
+}// حفظ شاتات كل حساب لوحده - من غير مسح
+const saveChatsForUser = (emailToSave, chats) => {
+if(!emailToSave) return
+localStorage.setItem('whatsinger_chats_' + emailToSave, JSON.stringify(chats || []))
+}
+const loadChatsForUser = (emailToLoad) => {
+if(!emailToLoad) return []
+try { return JSON.parse(localStorage.getItem('whatsinger_chats_' + emailToLoad) || '[]') } catch { return [] }
 }
 const addNewAccount = () => {
 setCurrentPage('create')
@@ -185,6 +204,7 @@ supabase.auth.getSession().then(({ data: { session } }) => {
 if (session) {
 setUser(session.user)
 saveAccountToList(session.user)
+setMessages(loadChatsForUser(session.user.email))
 setPage('main')
 setActiveTab('chats')
 }
