@@ -26,7 +26,7 @@ overflow:'hidden'
 },
 inputBar:{position:'fixed',bottom:50,left:0,right:0,display:'flex',alignItems:'center',gap:10,padding:10,borderTop:'3px solid'},
 inputChat:{flex:1,padding:10,background:'#2A2A2A',border:'2px solid',borderRadius:20,color:'#FFD700',outline:'none'},
-iconBtn:{width:40,height:40,borderRadius:'50%',border:'none',cursor:'pointer'},
+iconBtn:{width:40,height:40,borderRadius:'50%',border:'2px solid #B8860B',background:'linear-gradient(180deg, #FFF8DC 0%, #FFD700 100%)',color:'#000',cursor:'pointer',boxShadow:'0 0 10px rgba(255, 215, 0, 0.8)'},
 send:{width:40,height:40,borderRadius:'50%',border:'none',cursor:'pointer'},
 control:{position:'fixed',bottom:95,left:0,right:0,display:'flex',gap:5,padding:10,borderTop:'2px solid'},
 ctrlBtn:{flex:1,padding:8,border:'none',borderRadius:8,fontWeight:900,color:'#000'},
@@ -112,15 +112,6 @@ localStorage.setItem('whatsinger_chats_' + emailToSave, JSON.stringify(chats || 
 const loadChatsForUser = (emailToLoad) => {
 if(!emailToLoad) return []
 try { return JSON.parse(localStorage.getItem('whatsinger_chats_' + emailToLoad) || '[]') } catch { return [] }
-}// حفظ شاتات كل حساب لوحده - من غير مسح
-const saveChatsForUser = (emailToSave, chats) => {
-if(!emailToSave) return
-localStorage.setItem('whatsinger_chats_' + emailToSave, JSON.stringify(chats || []))
-}
-const loadChatsForUser = (emailToLoad) => {
-if(!emailToLoad) return []
-try { return JSON.parse(localStorage.getItem('whatsinger_chats_' + emailToLoad) || '[]') } catch { return [] }
-}
 const addNewAccount = () => {
 setCurrentPage('create')
 }
@@ -226,11 +217,6 @@ const [messageStatus, setMessageStatus] = useState('none') // none, sent, delive
 // 4- السبيكة
 const [showGoldIngot, setShowGoldIngot] = useState(false)
 // الأصوات
-const playSound = (type) => {
-// هنحط هنا ملفات الصوت بعدين
-console.log('صوت:', type)
-// مثال: new Audio('/sounds/'+type+'.mp3').play()
-}
 // لما تبعت رسالة
 const sendMessage = () => {
 setMessageStatus('sent')
@@ -602,10 +588,6 @@ notif_out: 'https://cdn.freesound.org/previews/254/254316_4448315-lq.mp3', // ا
 recording: '', typing: '', send: '', open: '', fail: '', success: '',
 });
 const updateAppCode = (code) => setAppCode(code)
-const messagesEndRef = useRef(null)
-let mediaRecorder = null
-let audioChunks = []
-const ADMIN_ID = 'ضع_هنا_user_id_بتاعك'
 useEffect(() => {
 supabase.auth.getUser().then(({ data }) => {
 setUser(data.user)
@@ -888,15 +870,7 @@ return (
 </div>
 {/* الاعدادات - اوعى تمسح دي سطر 150 */}
 <div style={{marginTop:20}}>
-<button style={{background:'#ff3b30', color:'#fff', border:'none', padding:'10px 20px', borderRadius:8, cursor:'pointer'}}>خروج</button>
-</div>
-{/* الشريط السفلى التاج الملكى */}
-<div style={isRoyalQueen ? sKing.bottomNavQueen : sKing.bottomNavKing}>
-<button style={currentPage==='chats' ? sKing.navActive : sKing.navBtn}>💬 chats</button>
-<button style={currentPage==='feed' ? sKing.navActive : sKing.navBtn}>📰 feed</button>
-<button style={currentPage==='groups' ? sKing.navActive : sKing.navBtn}>👥 groups</button>
-<button style={currentPage==='story' ? sKing.navActive : sKing.navBtn}>📸 story</button>
-</div>
+<button style={{background:'#ff3b30', color:'#fff', border:'none', padding:'10px 20px', borderRadius:8, cursor:'pointer'}} onClick={()=>supabase.auth.signOut()}>خروج</button>
 </div>
 )
 }
