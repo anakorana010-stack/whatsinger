@@ -875,14 +875,13 @@ if(currentPage==='privacy') return (
 <button style={s.iconBtn} onClick={()=>setCurrentPage('settings')}>←</button>
 <h2 style={{color:c.main}}>الخصوصية والامان</h2>
 </div>
-<div style={s.content}
-// هنا كود الاكواد بتاعتك سطر 150-156 من الصورة
-</div>
+<div style={s.content}>
+{/* هنا كود الاكواد بتاعتك */}
 </div>
 ) // قفل privacy كدة مثلاً
 // صفحة الشات داخل الصفحة الرئيسية
 const renderChats = () => (
-<
+<>
 <div style={s.messages}>
 <div style={s.dateSep}>الجمعة 1 مايو 2026</div>
 {isBored &&
