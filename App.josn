@@ -525,23 +525,6 @@ if(!exists) saveAccounts([...savedAccounts, newAcc]);
 setCurrentPage('main');
 }
 const [badgeStatus, setBadgeStatus] = useState('none')
-// 4. فحص الانذار - التاج يبقى فضى لما يفضل 10 ايام
-useEffect(()=>{
-if(subscription.endDate){
-const now = new Date();
-const diff = subscription.endDate - now;
-const days = Math.ceil(diff / (1000*60*60*24));
-setDaysLeft(days > 0 ? days : 0);
-if(days <= 10 && days > 0 && subscription.status === 'gold'){
-setSubscription(prev => ({...prev, status: 'silver'}))
-alert('باقى 10 ايام! التاج اصبح فضى 🥈')
-}
-if(days <= 0 && subscription.status !== 'none'){
-setSubscription({status: 'none', plan: null, startDate: null, endDate: null})
-alert('انتهت الشارة. التاج اصبح فضى 🥈')
-}
-}
-}, [subscription])
 const [showPass,setShowPass] = useState(false);
 const [soundsEnabled, setSoundsEnabled] = useState(true)
 const [sounds, setSounds] = useState({
