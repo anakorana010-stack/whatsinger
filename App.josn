@@ -345,10 +345,11 @@ setIsBored(true);
 setTimeout(()=>setIsBored(false), 5000);
 }
 }, [messageCount])
-<style>{`@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
-.icon-anim{display:inline-block;animation:glow 2s infinite;cursor:pointer;}
-@keyframes glow { 0% { text-shadow: 0 0 10px #FFD700; } 50% { text-shadow: 0 0 25px #FFD700, 0 0 40px #FFA500; } 100% { text-shadow: 0 0 10px #FFD700; } }`}</style>
-
+useEffect(()=>{
+const st=document.createElement('style');
+st.textContent=`@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}} @keyframes glow{0%{text-shadow:0 0 10px #FFD700;}50%{text-shadow:0 0 25px #FFD700,0 0 40px #FFA500;}100%{text-shadow:0 0 10px #FFD700;}} .icon-anim{display:inline-block;animation:glow 2s infinite;cursor:pointer;}`;
+document.head.appendChild(st);
+},[])
 const[currentPage,setCurrentPage] = useState('login')
 const [lastActivity, setLastActivity] = useState(Date.now())
 // العيون بتزهق لو محدش بعت رسالة لمدة 30 ثانية
