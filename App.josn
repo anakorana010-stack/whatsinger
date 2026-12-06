@@ -988,38 +988,39 @@ setEyeState('failed') // 5. 😭 عياط
 playSound('eyeCry')
 })
 }
-const  startAudioRecord = غير متزامن  ( ) => {
-setIsRecording ( true )
-تشغيل الصوت ( 'الميكروفون' )
-تشغيل الصوت ( 'التسجيل' )
-يحاول  {
-const  stream = await navigator.mediaDevices.getUserMedia ( { audio : true } )​​​  
-mediaRecorder = new MediaRecorder ( stream )
-audioChunks = [ ]
-mediaRecorder. ondataavailable = e => audioChunks. دفع ( ه. البيانات )
-mediaRecorder.onstop = async ( ) = > { 
-const  blob = new Blob ( audioChunks, {  type : 'audio/webm'  } )
-const  fileName = ` $ { user.id } - ${ Date.now ( ) } . webm`
-playSound ( 'goldDrop' ) ; // بدل النجاح
-const  {  data  } = supabase. storage . from ( 'voice-messages' ) . getPublicUrl ( fileName )
-setMessages ( prev => [ ...prev, {
-id :Date. now ( ) ,
-نص : بيانات. عنوان URL العام ،
-النوع : 'صوتى' ،
-الوقت : تاريخ جديد ( ) . toLocaleTimeString ( 'ar-EG' )
-} ] )
-playSound ( 'goldDrop' ) ; // بدل النجاح
+const startAudioRecord = async () => {
+setIsRecording(true)
+playSound('mic')
+playSound('recording')
+try {
+const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+mediaRecorder = new MediaRecorder(stream)
+audioChunks = []
+mediaRecorder.ondataavailable = e => audioChunks.push(e.data)
+mediaRecorder.onstop = async () => {
+const blob = new Blob(audioChunks, { type: 'audio/webm' })
+const fileName = `${user.id}-${Date.now()}.webm`
+playSound('goldDrop')
+const { data } = await supabase.storage.from('voice-messages').upload(fileName, blob)
+const { data: urlData } = supabase.storage.from('voice-messages').getPublicUrl(fileName)
+setMessages(prev => [...prev, {
+id: Date.now(),
+text: urlData.publicUrl,
+type: 'audio',
+time: new Date().toLocaleTimeString('ar-EG')
+}])
+playSound('goldDrop')
 }
-mediaRecorder.start ( )​
-}  catch ( e )  {
-تنبيه ( 'مش قادر على تسجيل مايك' )
-setIsRecording ( false )
+mediaRecorder.start()
+} catch (e) {
+alert('مش قادر على تسجيل مايك')
+setIsRecording(false)
 }
 }
-const  stopAudioRecord = ( ) => {
+const stopAudioRecord = () => {
 if (mediaRecorder && isRecording) {
-MediaRecorder.stop ( )​
-setIsRecording ( false )
+mediaRecorder.stop()
+setIsRecording(false)
 mediaRecorder.stream.getTracks().forEach(track => track.stop())
 }
 }
