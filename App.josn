@@ -669,32 +669,22 @@ setTimeout(()=> document.body.style.animation = '', 500);
 )
 // صفحة تسجيل الدخول
 if((page==='login' || !user) && currentPage!=='create') return (
-<span>{user.name}</span>
-{/* التاج بيقلب فضى لو فاضل 10 ايام */}
-<span style={{
-marginLeft:5, 
-fontSize:20, 
-color: badgeStatus === 'gold' ? 'gold' : 'silver'
-}}>👑</span>
-{/* الشارة تختفى لو خلصت، تبقى فضى لو فاضل 10 ايام */}
-{badgeStatus !== 'hidden' && 
-<span style={{
-marginLeft:5, 
-fontSize:18, 
-color: badgeStatus === 'gold' ? 'gold' : 'silver',
-title: badgeStatus === 'silver' ? `فاضل ${daysLeft} ايام` : ''
-}}>⭐</span>
-}
 <div style={{...s.page,background:c.bg}}>
+<div style={{display:'flex', alignItems:'center', justifyContent:'center', gap:5}}>
+<span>{user?.name || ''}</span>
+<span style={{marginLeft:5, fontSize:20, color: badgeStatus === 'gold' ? 'gold' : 'silver'}}>👑</span>
+{badgeStatus !== 'hidden' &&
+<span style={{marginLeft:5, fontSize:18, color: badgeStatus === 'gold' ? 'gold' : 'silver', title: badgeStatus === 'silver' ? `فاضل ${daysLeft} ايام` : ''}}>⭐</span>
+}
+</div>
 <div style={s.logo}>👑 <span style={{color:c.main}}>Whatsinger</span></div>
 <h3 style={{color:c.main, textAlign:'center'}}>انا المالك الرسمى لتطبيق Whatsinger</h3>
 <p style={{color:c.main, textAlign:'center'}}>
 What Singer= ماذا يغنى + بيغنى ايه + ماذا ارسل<br/>
 سجل حلمك او بعتلى ايه بالمصرى
 </p>
-<input style={s.input} placeholder="ايميلك او رقمك" value={email.phone} onChange={e=>setEmail(e.target.value)} />
+<input style={s.input} placeholder="ايميلك او رقمك" value={email} onChange={e=>setEmail(e.target.value)} />
 <input style={s.input} placeholder="باسووردك" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
-// زرار الدخول
 <button style={s.btn} onClick={async () => {
 if(!email){ alert('اكتب ايميلك يا امبراطور'); return }
 try {
@@ -704,7 +694,6 @@ if(error){ alert('الايميل او الباسورد غلط'); return; }
 setUser({email: email});
 setPage('main');
 setActiveTab('chats');
-setIsLoggedIn(true);
 }}>دخول</button>
 <button style={s.btnOutline} onClick={async () => {
 let raw = email.trim();
@@ -721,18 +710,20 @@ finalEmail = cleanPhone + '@phone.com';
 }
 try {
 const { error } = await supabase.auth.signInWithPassword({email: finalEmail, password});
-await supabase.auth.signUp({email, password});
+if(!error){
+setUser({email: finalEmail});
+setPage('main');
+setActiveTab('chats');
+return;
+}
+await supabase.auth.signUp({email: finalEmail, password});
 } catch(e) {
 console.log('حساب اوفلاين');
 }
-setUser({email: email});
+setUser({email: finalEmail});
 setCurrentPage('create');
-setIsLoggedIn(true);
-<input style={s.input} placeholder="ايميلك او رقمك" value={email} onChange={e=>setEmail(e.target.value)} />
-<input style={s.input} placeholder="باسووردك" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
-<button style={s.btn} onClick={()=>supabase.auth.signInWithPassword({email,password})}>دخول</button>
-<button style={s.btnOutline} onClick={()=>setCurrentPage('create')}>حساب جديد - 7 ايام مجانا</button>
-<button style={s.metalBtn} onClick={()=>setShowMetal(true)}>
+}}>حساب جديد - 7 ايام مجانا</button>
+<button style={s.btnOutline} onClick={()=>setShowMetal(true)}>
 🤖 ميتال المبرمج الذكي
 </button>
 <p style={{color:c.main, textAlign:'center', fontSize:12}}>
