@@ -201,6 +201,7 @@ setSubscription({status: 'none', plan: null, startDate: null, endDate: null})
 alert('انتهت الشارة. التاج اصبح فضى 🥈')
 }
 }
+}, [subscription])
 useEffect(() => {
 supabase.auth.getSession().then(({ data: { session } }) => {
 if (session) {
