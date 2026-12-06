@@ -113,6 +113,7 @@ alert('دوس Continue with Google أو Apple عشان تكمل دخول ' + acc
 setCurrentPage('login')
 setPage('login')
 }
+}
 // حفظ شاتات كل حساب لوحده - من غير مسح
 const saveChatsForUser = (emailToSave, chats) => {
 if(!emailToSave) return
@@ -121,6 +122,7 @@ localStorage.setItem('whatsinger_chats_' + emailToSave, JSON.stringify(chats || 
 const loadChatsForUser = (emailToLoad) => {
 if(!emailToLoad) return []
 try { return JSON.parse(localStorage.getItem('whatsinger_chats_' + emailToLoad) || '[]') } catch { return [] }
+}
 const addNewAccount = () => {
 setCurrentPage('create')
 }
