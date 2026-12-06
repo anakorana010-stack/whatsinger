@@ -451,8 +451,6 @@ WebkitBackgroundClip: 'text',
 WebkitTextFillColor: 'transparent',
 animation: 'glow 2s ease infinite'
 } : {}
-return false
-}
 // 14. States سجل حلمك 
 const [dreamText, setDreamText] = useState('')
 const [dreamVideoUrl, setDreamVideoUrl] = useState(null)
@@ -576,7 +574,6 @@ const realName = map[name] || name
 if(!sounds[realName]) return
 new Audio(sounds[realName]).play().catch(()=>{})
 }
-}
 const askMetal = async () => {
 if(!metalMsg.trim()) return
 setMetalReply('ميتال بيكتب...')
@@ -593,6 +590,7 @@ playSound('send')
 } catch(err) {
 setMetalReply('حصل خطأ، جرب تاني')
 playSound('fail')
+}
 }
 // زراير جوجل وآبل - في إنشاء الحساب بس
 const loginWithGoogle = async () => {
@@ -930,7 +928,7 @@ onTouchEnd={stopAudioRecord}
 </span>
 </div>
 </>
-)
+))}
 const sendMsg = () => {
 if(!input.trim()) return
 setLastActivity(Date.now())
