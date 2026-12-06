@@ -586,6 +586,7 @@ method: 'POST',
 headers: {'Content-Type': 'application/json'},
 body: JSON.stringify({msg: metalMsg})
 });
+const data = await res.json();
 setMetalReply(data.reply)
 playSound('send')
 } catch(err) {
@@ -797,15 +798,14 @@ return (
 <h1>تأكيد الرمز 🔐</h1>
 <p style={{color:'white', textAlign:'center'}}>بعثنا كود على {form.phone?.slice(0,4)}**** و {form.gmail?.slice(0,3)}****</p>
 <input style={{...s.btn, textAlign:'center', fontSize:22, letterSpacing:10, maxWidth:350}} placeholder="0000" value={verifyCode} onChange={e => setVerifyCode(e.target.value)} />
-<button style={{...s.btn, maxWidth:350}}>
-onClick={()=> {
+<button style={{...s.btn, maxWidth:350}} onClick={()=> {
 if(verifyCode.trim() === realCode){}
 setPage('main');
 setActiveTab('chats');
 } else {
 setError('الرمز غلط، حاول تاني')
 }
-}}>تأكيد ودخول الشاتات</button>
+}>تأكيد ودخول الشاتات</button>
 <button onClick={()=> setPage('create')} style={{background:'none', border:'none', color:'gold', marginTop:10}}>تعديل البيانات</button>
 </div>
 )
