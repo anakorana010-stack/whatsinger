@@ -1029,7 +1029,6 @@ if(page==='main' && activeTab==='chats') return (
 </div>
 {renderChats()}
 {renderBottomNav()}
-</div>
 )
 // صفحة الإعدادات
 if(page==='settings') return (
