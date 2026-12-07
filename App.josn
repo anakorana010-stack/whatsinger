@@ -657,70 +657,26 @@ setTimeout(()=> document.body.style.animation = '', 500);
 )
 // صفحة تسجيل الدخول
 if((page==='login' || !user) && currentPage!=='create') return (
-<span>{user.name}</span>
-{/* التاج بيقلب فضى لو فاضل 10 ايام */}
-<span style={{
-marginLeft:5, 
-fontSize:20, 
-color: badgeStatus === 'gold' ? 'gold' : 'silver'
-}}>👑</span>
-{/* الشارة تختفى لو خلصت، تبقى فضى لو فاضل 10 ايام */}
-{badgeStatus !== 'hidden' && 
-<span style={{
-marginLeft:5, 
-fontSize:18, 
-color: badgeStatus === 'gold' ? 'gold' : 'silver',
-title: badgeStatus === 'silver' ? `فاضل ${daysLeft} ايام` : ''
-}}>⭐</span>
-}
 <div style={{...s.page,background:c.bg}}>
+<div style={{display:'flex', alignItems:'center', justifyContent:'center', gap:5}}>
+<span>{user?.name || ''}</span>
+<span style={{marginLeft:5, fontSize:20, color: badgeStatus === 'gold' ? 'gold' : 'silver'}}>👑</span>
+{badgeStatus !== 'hidden' &&
+<span style={{marginLeft:5, fontSize:18, color: badgeStatus === 'gold' ? 'gold' : 'silver', title: badgeStatus === 'silver' ? `فاضل ${daysLeft} ايام` : ''}}>⭐</span>
+}
+</div>
 <div style={s.logo}>👑 <span style={{color:c.main}}>Whatsinger</span></div>
 <h3 style={{color:c.main, textAlign:'center'}}>انا المالك الرسمى لتطبيق Whatsinger</h3>
 <p style={{color:c.main, textAlign:'center'}}>
 What Singer= ماذا يغنى + بيغنى ايه + ماذا ارسل<br/>
 سجل حلمك او بعتلى ايه بالمصرى
 </p>
-<input style={s.input} placeholder="ايميلك او رقمك" value={email.phone} onChange={e=>setEmail(e.target.value)} />
-<input style={s.input} placeholder="باسووردك" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
-// زرار الدخول
-<button style={s.btn} onClick={async () => {
-if(!email){ alert('اكتب ايميلك يا امبراطور'); return }
-try {
-const { error } = await supabase.auth.signInWithPassword({email, password});
-if(error){ alert('الايميل او الباسورد غلط'); return; }
-} catch(e) { console.log('دخول اوفلاين'); }
-setUser({email: email});
-setPage('main');
-setActiveTab('chats');
-setIsLoggedIn(true);
-}}>دخول</button>
-<button style={s.btnOutline} onClick={async () => {
-let raw = email.trim();
-if(!raw){ alert('اكتب ايميلك او رقم تليفونك يا امبراطور'); return }
-if(!password || password.trim().length < 4){ alert('الباسورد لازم 4 حروف او اكتر على الأقل'); return }
-let finalEmail = raw;
-if(raw.includes('@')){
-finalEmail = raw.toLowerCase();
-} else {
-let cleanPhone = raw.replace(/[\s\-\+]/g, '');
-if(cleanPhone.startsWith('20')) cleanPhone = cleanPhone.slice(2);
-if(cleanPhone.startsWith('0')) cleanPhone = cleanPhone.slice(1);
-finalEmail = cleanPhone + '@phone.com';
-}
-try {
-const { error } = await supabase.auth.signInWithPassword({email: finalEmail, password});
-await supabase.auth.signUp({email, password});
-} catch(e) {
-console.log('حساب اوفلاين');
-}
-setUser({email: email});
-setCurrentPage('create');
-setIsLoggedIn(true);
 <input style={s.input} placeholder="ايميلك او رقمك" value={email} onChange={e=>setEmail(e.target.value)} />
 <input style={s.input} placeholder="باسووردك" type="password" value={password} onChange={e=>setPassword(e.target.value)} />
-<button style={s.btn} onClick={()=>supabase.auth.signInWithPassword({email,password})}>دخول</button>
+<button style={s.btn} onClick={handleLogin}>دخول</button>
 <button style={s.btnOutline} onClick={()=>setCurrentPage('create')}>حساب جديد - 7 ايام مجانا</button>
-<button style={s.metalBtn} onClick={()=>setShowMetal(true)}>
+<button style={s.btnOutline} onClick={()=>setPage('forgot')}>نسيت الباسورد؟</button>
+<button style={s.btnOutline} onClick={()=>setShowMetal(true)}>
 🤖 ميتال المبرمج الذكي
 </button>
 <p style={{color:c.main, textAlign:'center', fontSize:12}}>
@@ -728,14 +684,6 @@ setIsLoggedIn(true);
 </p>
 </div>
 )
-<button style={s.btnOutline} onClick={()=>setShowMore(!showMore)}>
-{showMore ? 'إخفاء المزيد ▲' : 'المزيد ▼ - كمل الـ 14 خانة اختياري'}
-</button>
-{showMore && (
-<div>
-{/* هنا الـ 14 خانة كلهم زي ما هما */}
-</div>
-)}
 // صفحة انشاء الحساب
 if(currentPage==='create') return (
 <div style={{minHeight:'100vh', background:'#000', color:'#FFD700', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:20}}>
@@ -757,16 +705,24 @@ Continue with Apple
 <span style={s.label}>3- رقم الهاتف</span>
 <input style={s.input} type="tel" placeholder="01xxxxxxxxx"
 value={form.phone} onChange={e => handleChange('phone', e.target.value)} />
-<span style={s.label}>4- بريد الحساب (اختيارى - ممكن تعمله بعدين)</span>
-<input style={s.input} placeholder="rajafelhossine@whatsinger.com" value={form.whatsingerEmail} onChange={e => handleChange('whatsingerEmail', e.target.value)} />
-<span style={s.label}>5- بريد التسجيل جيميل او ابل</span>
-<input style={s.input} placeholder="example@gmail.com" value={form.gmail} onChange={e => handleChange('gmail', e.target.value)} />
 <span style={s.label}>6- تاريخ الميلاد</span>
 <input type="date" onChange={(e)=>{
 const d = new Date(e.target.value)
 setBirthDate(e.target.value)
 setZodiac(getZodiac(e.target.value))
 }} />
+<button style={s.btnOutline} onClick={()=>setShowMore(!showMore)}>
+{showMore ? 'إخفاء المزيد ▲' : 'المزيد ▼ - كمل الـ 14 خانة اختياري'}
+</button>
+{showMore && (
+<div>
+{/* هنا الـ 14 خانة كلهم زي ما هما */}
+</div>
+)}
+<span style={s.label}>4- بريد الحساب (اختيارى - ممكن تعمله بعدين)</span>
+<input style={s.input} placeholder="rajafelhossine@whatsinger.com" value={form.whatsingerEmail} onChange={e => handleChange('whatsingerEmail', e.target.value)} />
+<span style={s.label}>5- بريد التسجيل جيميل او ابل</span>
+<input style={s.input} placeholder="example@gmail.com" value={form.gmail} onChange={e => handleChange('gmail', e.target.value)} />
 <div style={{color:'#FFD700', textAlign:'center', margin:'10px 0', fontWeight:700}}>برجك: {zodiac}</div>
 <span style={s.label}>7- المهنة</span>
 <input style={s.input} placeholder="مثال: طالب، مهندس" value={form.job || ''} onChange={e => handleChange('job', e.target.value)} />
