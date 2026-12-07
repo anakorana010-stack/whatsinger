@@ -655,7 +655,7 @@ setTimeout(()=> document.body.style.animation = '', 500);
 }} style={{padding:'10px 20px'}}>دخول</button>
 </div>
 )
-
+// صفحة تسجيل الدخول
 if((page==='login' || !user) && currentPage!=='create') return (
 <span>{user.name}</span>
 {/* التاج بيقلب فضى لو فاضل 10 ايام */}
