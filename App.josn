@@ -161,6 +161,38 @@ if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 'الدلو
 return 'الحوت ♓'
 }
 const [showMore, setShowMore] = useState(false);
+const [privacy, setPrivacy] = useState({
+phone: 'friends',
+email1: 'friends',
+email2: 'me',
+birthDate: 'friends',
+createdAt: 'all',
+zodiac: 'all',
+job: 'friends',
+governorate: 'friends',
+center: 'friends',
+moved: 'friends',
+study: 'friends',
+gender: 'friends',
+status: 'friends',
+nickname: 'all',
+});
+const [visible, setVisible] = useState({
+phone: true,
+email1: true,
+email2: false,
+birthDate: true,
+createdAt: true,
+zodiac: true,
+job: true,
+governorate: true,
+center: true,
+moved: true,
+study: true,
+gender: true,
+status: true,
+nickname: true,
+});
 const [showMetal, setShowMetal] = useState(false)
 const [metalMsg, setMetalMsg] = useState('')
 const [metalReply, setMetalReply] = useState('')
@@ -654,6 +686,20 @@ setTimeout(()=> document.body.style.animation = '', 500);
 }} style={{padding:'10px 20px'}}>دخول</button>
 </div>
 )
+const PrivacyControl = ({field, label}) => (
+<div style={{display:'flex', gap:5, alignItems:'center', margin:'5px 0'}}>
+<span style={{color:'#FFD700', fontSize:12, minWidth:80}}>{label}</span>
+<select style={{...s.input, flex:1, margin:0, padding:5}} value={privacy[field]} onChange={e=>setPrivacy({...privacy, [field]: e.target.value})}>
+<option value="me">انا بس 🔒</option>
+<option value="friends">اصدقائي بس 👥</option>
+<option value="friendsOfFriends">اصدقاء اصدقائي 👥👥</option>
+<option value="all">الكل 🌍</option>
+</select>
+<button style={{...s.btnOutline, margin:0, padding:'5px 10px', fontSize:12}} onClick={()=>setVisible({...visible, [field]: !visible[field]})}>
+{visible[field] ? 'إظهار ✅' : 'إخفاء ❌'}
+</button>
+</div>
+);
 // صفحة تسجيل الدخول
 if((page==='login' || !user) && currentPage!=='create') return (
 <div style={{...s.page,background:c.bg}}>
@@ -704,12 +750,6 @@ Continue with Apple
 <span style={s.label}>3- رقم الهاتف</span>
 <input style={s.input} type="tel" placeholder="01xxxxxxxxx"
 value={form.phone} onChange={e => handleChange('phone', e.target.value)} />
-<span style={s.label}>6- تاريخ الميلاد</span>
-<input type="date" onChange={(e)=>{
-const d = new Date(e.target.value)
-setBirthDate(e.target.value)
-setZodiac(getZodiac(e.target.value))
-}} />
 <button style={s.btnOutline} onClick={()=>setShowMore(!showMore)}>
 {showMore ? 'إخفاء المزيد ▲' : 'المزيد ▼ - كمل الـ 14 خانة اختياري'}
 </button>
@@ -720,8 +760,18 @@ setZodiac(getZodiac(e.target.value))
 )}
 <span style={s.label}>4- بريد الحساب (اختيارى - ممكن تعمله بعدين)</span>
 <input style={s.input} placeholder="rajafelhossine@whatsinger.com" value={form.whatsingerEmail} onChange={e => handleChange('whatsingerEmail', e.target.value)} />
+<PrivacyControl field="email1" label="خصوصية البريد 1" />
 <span style={s.label}>5- بريد التسجيل جيميل او ابل</span>
 <input style={s.input} placeholder="example@gmail.com" value={form.gmail} onChange={e => handleChange('gmail', e.target.value)} />
+<PrivacyControl field="email2" label="خصوصية البريد 2" />
+<span style={s.label}>6- تاريخ الميلاد</span>
+<input type="date" onChange={(e)=>{
+const d = new Date(e.target.value)
+setBirthDate(e.target.value)
+setZodiac(getZodiac(e.target.value))
+}} />
+<PrivacyControl field="birthDate" label="خصوصية الميلاد" />
+<PrivacyControl field="zodiac" label="خصوصية البرج" />
 <div style={{color:'#FFD700', textAlign:'center', margin:'10px 0', fontWeight:700}}>برجك: {zodiac}</div>
 <span style={s.label}>7- المهنة</span>
 <input style={s.input} placeholder="مثال: طالب، مهندس" value={form.job || ''} onChange={e => handleChange('job', e.target.value)} />
