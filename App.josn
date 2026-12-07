@@ -1180,3 +1180,5 @@ const renderBottomNav = () => (
 </div>
 )
 }
+return null
+}
