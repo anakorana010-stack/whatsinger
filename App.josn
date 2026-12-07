@@ -436,9 +436,6 @@ return false;
 const getRelation = (ownerId) => {
 if(!user || !ownerId) return 'stranger';
 if(user.id === ownerId) return 'me';
-// لسه هنعمل friendsOfFriends بعدين، دلوقتي صديق ولا غريب
-let isFriend = users.some(u => u.id === ownerId);
-if(isFriend) return 'friend';
 return 'stranger';
 };
 const ProfileField = ({field, label, value, ownerPrivacy, ownerVisible, relation}) => {
@@ -586,14 +583,17 @@ auth_email: authEmail,
 name: form.name || '',
 privacy: privacy,
 visible: visible,
-});
-await supabase.from('profiles').upsert({
-id: data.user.id,
-phone: phone,
-gmail: form.gmail || '',
-whatsingerEmail: form.whatsingerEmail || '',
-auth_email: authEmail,
-name: form.name || '',
+birthDate: birthDate || '',
+zodiac: zodiac || '',
+job: form.job || '',
+governorate: form.governorate || '',
+center: form.center || '',
+moved: form.moved || '',
+studyType: form.studyType || '',
+studyPlace: form.studyPlace || '',
+gender: form.gender || '',
+status: form.status || '',
+nickname: form.nickname || '',
 });
 }
 } catch(e){}
