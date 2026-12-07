@@ -750,6 +750,7 @@ Continue with Apple
 <span style={s.label}>3- رقم الهاتف</span>
 <input style={s.input} type="tel" placeholder="01xxxxxxxxx"
 value={form.phone} onChange={e => handleChange('phone', e.target.value)} />
+<PrivacyControl field="phone" label="خصوصية الرقم" />
 <button style={s.btnOutline} onClick={()=>setShowMore(!showMore)}>
 {showMore ? 'إخفاء المزيد ▲' : 'المزيد ▼ - كمل الـ 14 خانة اختياري'}
 </button>
@@ -775,10 +776,14 @@ setZodiac(getZodiac(e.target.value))
 <div style={{color:'#FFD700', textAlign:'center', margin:'10px 0', fontWeight:700}}>برجك: {zodiac}</div>
 <span style={s.label}>7- المهنة</span>
 <input style={s.input} placeholder="مثال: طالب، مهندس" value={form.job || ''} onChange={e => handleChange('job', e.target.value)} />
+<PrivacyControl field="job" label="خصوصية المهنة" />
 <span style={s.label}>8- المحافظة</span>
 <input style={s.input} placeholder="مثال: القاهرة" value={form.governorate || ''} onChange={e => handleChange('governorate', e.target.value)} />
+<PrivacyControl field="governorate" label="خصوصية المحافظة" />
+<input style={s.input} placeholder="مثال: القاهرة" value={form.governorate || ''} onChange={e => handleChange('governorate', e.target.value)} />: القاهرة" value={form.governorate || ''} onChange={e => handleChange('governorate', e.target.value)} />
 <span style={s.label}>9- المركز / الحى </span>
 <input style={s.input} placeholder="مثال: مدينة نصر" value={form.center || ''} onChange={e => handleChange('center', e.target.value)} />
+<PrivacyControl field="center" label="خصوصية المركز" />
 <span style={s.label}>10- انتقلت لمكان تانى؟</span>
 {(form.moved === 'محافظة' || form.moved === 'دولة أخرى') && (
 <input style={s.input} placeholder="لو انتقلت، فين دلوقتى؟" value={form.movedTo || ''} onChange={e => handleChange('movedTo', e.target.value)} />
@@ -789,10 +794,10 @@ setZodiac(getZodiac(e.target.value))
 <option value="محافظة أخرى">محافظة أخرى</option>
 <option value="دولة أخرى">دولة أخرى</option>
 </select>
-<input style={s.input} placeholder="لو انتقلت، فين دلوقتى؟" value={form.movedTo || ''} onChange={e => handleChange('movedTo', e.target.value)} />
 <span style={s.label}>11- الدراسة</span>
-{(form.studyType === 'مدرسة' || form.studyType === 'جامعة') && (
 <input style={s.input} placeholder="اسم المدرسة أو الجامعة" value={form.studyPlace || ''} onChange={e => handleChange('studyPlace', e.target.value)} />
+<PrivacyControl field="study" label="خصوصية الدراسة" />
+{(form.studyType === 'مدرسة' || form.studyType === 'جامعة') && (
 )}
 <select style={s.input} value={form.studyType || ''} onChange={e => handleChange('studyType', e.target.value)}>
 <option value="">اختر</option>
@@ -800,14 +805,13 @@ setZodiac(getZodiac(e.target.value))
 <option value="جامعة">جامعة</option>
 <option value="خريج">خريج</option>
 <option value="لا أدرس">لا أدرس</option>
-</select>
-<input style={s.input} placeholder="اسم المدرسة أو الجامعة" value={form.studyPlace || ''} onChange={e => handleChange('studyPlace', e.target.value)} />
 <span style={s.label}>12- الجنس</span>
 <select style={s.input} value={form.gender || ''} onChange={e => handleChange('gender', e.target.value)}>
 <option value="">اختر</option>
 <option value="ذكر">ذكر</option>
 <option value="أنثى">أنثى</option>
 </select>
+<PrivacyControl field="gender" label="خصوصية الجنس" />
 <span style={s.label}>13- الحالة</span>
 <select style={s.input} value={form.status || ''} onChange={e => handleChange('status', e.target.value)}>
 <option value="">اختر</option>
@@ -817,8 +821,10 @@ setZodiac(getZodiac(e.target.value))
 <option value="مطلق">مطلق</option>
 <option value="أرمل">أرمل</option>
 </select>
+<PrivacyControl field="status" label="خصوصية الحالة" />
 <span style={s.label}>14- الكنية / اللقب</span>
 <input style={s.input} placeholder="مثال: أبو محمد" value={form.nickname || ''} onChange={e => handleChange('nickname', e.target.value)} />
+<PrivacyControl field="nickname" label="خصوصية الكنية" />
 <button onClick={()=>setCurrentPage('main')}>تخطى - أكمل بعدين</button>
 <button style={s.btn} onClick={handleCreate}>إنشاء الحساب وإرسال الرمز 🚀</button>
 </div>
