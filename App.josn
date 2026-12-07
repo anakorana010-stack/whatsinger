@@ -940,6 +940,8 @@ onTouchEnd={stopAudioRecord}
 🎤
 </span>
 </div>
+</div>
+</div>
 </>
 ))}
 const sendMsg = () => {
