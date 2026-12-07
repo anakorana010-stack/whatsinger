@@ -866,6 +866,8 @@ return (
 <div style={{marginTop:20}}>
 <button style={{background:'#ff3b30', color:'#fff', border:'none', padding:'10px 20px', borderRadius:8, cursor:'pointer'}} onClick={()=>supabase.auth.signOut()}>خروج</button>
 </div>
+</div>
+</div>
 )
 }
 // صفحة الخصوصية - بعد ما settings قفلت
@@ -877,6 +879,7 @@ if(currentPage==='privacy') return (
 </div>
 <div style={s.content}>
 {/* هنا كود الاكواد بتاعتك */}
+</div>
 </div>
 ) // قفل privacy كدة مثلاً
 // صفحة الشات داخل الصفحة الرئيسية
