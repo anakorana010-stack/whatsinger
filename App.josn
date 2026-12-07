@@ -340,47 +340,37 @@ setUser({ email: loginEmail });
 setPage('main');
 setActiveTab('chats');
 }
+const normalizePhone = (v) => {
+let p = String(v || '').trim().replace(/[\s-]/g, '');
+if(p.startsWith('+20')) p = '0' + p.slice(3);
+if(p.startsWith('0020')) p = '0' + p.slice(4);
+return p;
+};
 const handleLogin = async () => {
-if(!email || !password) return alert('اكتب رقمك والباسورد يا امبراطور');
-let loginEmail = email.trim();
-if(!loginEmail.includes('@')){
-let cleanPhone = loginEmail.replace(/[\s\-\+]/g, '');
-if(cleanPhone.startsWith('20')) cleanPhone = cleanPhone.slice(2);
-if(cleanPhone.startsWith('0')) cleanPhone = cleanPhone.slice(1);
-loginEmail = cleanPhone + '@whatsinger.com';
-} else {
-loginEmail = loginEmail.toLowerCase();
-}
+if(!email || !password) return alert('اكتب ايميلك او رقمك والباسورد يا امبراطور');
+let v = email.trim();
+let authEmail = '';
 try {
-const { error } = await supabase.auth.signInWithPassword({email: loginEmail, password});
-if(error) return alert('الرقم او الباسورد غلط');
-} catch(e) { console.log('دخول اوفلاين'); }
-setUser({email: loginEmail});
+if(v.includes('@')){
+// دخل بايميل، زي فيسبوك
+authEmail = v.toLowerCase();
+// لو الايميل ده جيميل، هات الايميل المخفي بتاعه من profiles
+let { data: prof } = await supabase.from('profiles').select('auth_email').or(`gmail.eq.${authEmail},whatsingerEmail.eq.${authEmail}`).single();
+if(prof?.auth_email) authEmail = prof.auth_email;
+} else {
+// دخل برقم، زي فيسبوك، من غير ما يشوف تحويل
+let phone = normalizePhone(v);
+let { data: prof } = await supabase.from('profiles').select('auth_email').eq('phone', phone).single();
+if(!prof?.auth_email) return alert('الرقم ده مش متسجل، اعمل حساب جديد');
+authEmail = prof.auth_email;
+}
+const { error } = await supabase.auth.signInWithPassword({ email: authEmail, password });
+if(error) return alert('الرقم / الايميل او الباسورد غلط');
+} catch(e){ console.log('دخول اوفلاين'); }
+setUser({ email: authEmail });
 setPage('main');
 setActiveTab('chats');
-}
-// الدخول بالرقم هو الأساسى - هنزود مش هنغير
-const handlePhoneAuth = async () => {
-if (!form?.phone || !form?.password) return alert('اكتب رقم الهاتف والباسورد يا امبراطور')
-// لو كتب اسمه بس، نكملها احنا
-const fakeEmail = form.phone + '@whatsinger.com'
-// جرب دخول الأول
-let { error } = await supabase.auth.signInWithPassword({ email: fakeEmail, password: form.password })
-// لو ملهوش حساب، اعمله حساب جديد بنفس الرقم
-if (error) {
-const { data, error: signError } = await supabase.auth.signUp({ email: fakeEmail, password: form.password })
-if (signError) return alert(signError.message)
-setUser(data.user)
-}
-setPage('main')
-setActiveTab('chats')
-}
-// لو كتب اسمه في الايميل، نكمله احنا
-const getEmailFinal = () => {
-if (!email) return ''
-if (email.includes('@')) return email
-return email + '@whatsinger.com'
-}
+};
 useEffect(()=>{
 if(messageCount > 50){
 setIsBored(true);
@@ -551,21 +541,32 @@ setForm(prev => ({...prev, [key]: value}));
 // الدخول بالرقم هو الاساسى
 const handleCreate = async () => {
 if(!form.phone || !form.password) return alert('اكتب رقم الهاتف والباسورد يا امبراطور');
-const fakeEmail = form.phone + '@whatsinger.com';
+// الايميل المخفى ده جوه بس، المستخدم مش هيشوفه
+let phone = normalizePhone(form.phone);
+let authEmail = (form.gmail || '').trim().toLowerCase() || (phone + '@whatsinger.com');
 try {
-let { error } = await supabase.auth.signInWithPassword({ email: fakeEmail, password: form.password });
-if(error) {
-const { data, error: signError } = await supabase.auth.signUp({ email: fakeEmail, password: form.password });
+let { error } = await supabase.auth.signInWithPassword({ email: authEmail, password: form.password });
+if(error){
+const { data, error: signError } = await supabase.auth.signUp({ email: authEmail, password: form.password });
 if(signError) return alert(signError.message);
 if(data?.user) setUser(data.user);
+// احفظ الرقم رقم، والايميل ايميل، كل واحد لوحده في profiles
+await supabase.from('profiles').upsert({
+id: data.user.id,
+phone: phone,
+gmail: form.gmail || '',
+whatsingerEmail: form.whatsingerEmail || '',
+auth_email: authEmail,
+name: form.name || '',
+});
 }
-} catch(e) {}
-const newAcc = { email: fakeEmail, name: form.name || fakeEmail, phone: form.phone };
+} catch(e){}
+const newAcc = { email: authEmail, name: form.name || '', phone: phone };
 setUser(newAcc);
-const exists = savedAccounts.find(a => a.email === fakeEmail);
+const exists = savedAccounts.find(a => a.phone === phone);
 if(!exists) saveAccounts([...savedAccounts, newAcc]);
 setCurrentPage('main');
-}
+};
 const [badgeStatus, setBadgeStatus] = useState('none')
 const [showPass,setShowPass] = useState(false);
 const [soundsEnabled, setSoundsEnabled] = useState(true)
