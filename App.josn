@@ -422,6 +422,32 @@ playSound('eyeLaugh') // ضحكة
 const [profileUser, setProfileUser] = useState(null) // اليوزر اللي فاتح بروفايله
 const [userPosts, setUserPosts] = useState([]) // منشوراته
 // 6. دالة تفتح البروفايل
+// هل اللي بيتفرج مسموح يشوف الخانة دي؟
+const canSee = (field, ownerPrivacy, ownerVisible, relation) => {
+if(ownerVisible && ownerVisible[field] === false) return false;
+let p = (ownerPrivacy && ownerPrivacy[field]) || 'friends';
+if(p === 'all') return true;
+if(p === 'me') return relation === 'me';
+if(p === 'friends') return relation === 'me' || relation === 'friend';
+if(p === 'friendsOfFriends') return relation === 'me' || relation === 'friend' || relation === 'friendOfFriend';
+return false;
+};
+// انت مين بالنسبة لصاحب البروفايل؟
+const getRelation = (ownerId) => {
+if(!user || !ownerId) return 'stranger';
+if(user.id === ownerId) return 'me';
+// لسه هنعمل friendsOfFriends بعدين، دلوقتي صديق ولا غريب
+let isFriend = users.some(u => u.id === ownerId);
+if(isFriend) return 'friend';
+return 'stranger';
+};
+const ProfileField = ({field, label, value, ownerPrivacy, ownerVisible, relation}) => {
+if(!value) return null;
+if(!canSee(field, ownerPrivacy, ownerVisible, relation)) return (
+<div style={{color:'#888', fontSize:13, padding:'6px 0'}}>🔒 {label}: مخفي</div>
+);
+return <div style={{color:'#FFD700', fontSize:14, padding:'6px 0'}}>{label}: {value}</div>;
+};
 const openProfile = async (userId) => {
 const { data: profile } = await supabase.from('profiles').select('*').eq('id', userId).single()
 const { data: posts } = await supabase.from('posts').select('*').eq('user_id', userId).order('created_at', {ascending:false})
@@ -551,6 +577,16 @@ const { data, error: signError } = await supabase.auth.signUp({ email: authEmail
 if(signError) return alert(signError.message);
 if(data?.user) setUser(data.user);
 // احفظ الرقم رقم، والايميل ايميل، كل واحد لوحده في profiles
+await supabase.from('profiles').upsert({
+id: data.user.id,
+phone: phone,
+gmail: form.gmail || '',
+whatsingerEmail: form.whatsingerEmail || '',
+auth_email: authEmail,
+name: form.name || '',
+privacy: privacy,
+visible: visible,
+});
 await supabase.from('profiles').upsert({
 id: data.user.id,
 phone: phone,
@@ -876,6 +912,35 @@ onChange={e=>setMetalMsg(e.target.value)}
 </div>
 </div>
 )
+if(currentPage==='profile' && profileUser) return (
+<div style={{...s.page, background:'#000'}}>
+<div style={s.header}>
+<button style={s.iconBtn} onClick={()=>setCurrentPage('main')}>←</button>
+<h2 style={{color:'#FFD700'}}>👑 {profileUser.name || profileUser.username || 'بروفايل'}</h2>
+</div>
+{/* دول ظاهرين على طول، مفيش خصوصية ليهم، زي ما اتفقنا */}
+<div style={{textAlign:'center', padding:20}}>
+<img src={profileUser.avatar_url || ''} style={{width:90, height:90, borderRadius:'50%'}} />
+<div style={{color:'#FFD700', fontSize:20, fontWeight:'bold'}}>{profileUser.name}</div>
+<div style={{color:'#FFD700'}}>👑 ⭐ فاضل {profileUser.days_left || 7} ايام للشارة الذهبية</div>
+</div>
+<div style={{padding:16}}>
+<ProfileField field="phone" label="📱 رقم الهاتف" value={profileUser.phone} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="email1" label="📧 بريد الحساب" value={profileUser.whatsingerEmail} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="email2" label="📧 بريد التسجيل" value={profileUser.gmail} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="birthDate" label="🎂 تاريخ الميلاد" value={profileUser.birthDate} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="zodiac" label="♈ البرج" value={profileUser.zodiac} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="job" label="💼 المهنة" value={profileUser.job} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="governorate" label="📍 المحافظة" value={profileUser.governorate} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="center" label="📍 المركز / الحي" value={profileUser.center} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="moved" label="🚚 انتقلت؟" value={profileUser.moved} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="study" label="🎓 الدراسة" value={profileUser.studyPlace || profileUser.studyType} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="gender" label="👤 الجنس" value={profileUser.gender} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="status" label="❤️ الحالة" value={profileUser.status} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+<ProfileField field="nickname" label="🏷️ الكنية" value={profileUser.nickname} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+</div>
+</div>
+);
 // الصفحة الرئيسية بعد الدخول - سطر 118
 if(currentPage==='main'){
 const isRoyalQueen = false; // false = رجالى، true =حريمى
