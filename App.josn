@@ -309,22 +309,21 @@ setPage('main');
 setActiveTab('chats');
 }
 const handleLogin = async () => {
-if(!email) return alert('اكتب الايميل يا امبراطور يا امبراطور');
-const loginEmail = getLoginEmail();
-try {
-await supabase.auth.signInWithPassword({ email: loginEmail, password: password || '123456' });
-} catch(e) {}
-setPage('main');
-setActiveTab('chats');
+if(!email || !password) return alert('اكتب رقمك والباسورد يا امبراطور');
+let loginEmail = email.trim();
+if(!loginEmail.includes('@')){
+let cleanPhone = loginEmail.replace(/[\s\-\+]/g, '');
+if(cleanPhone.startsWith('20')) cleanPhone = cleanPhone.slice(2);
+if(cleanPhone.startsWith('0')) cleanPhone = cleanPhone.slice(1);
+loginEmail = cleanPhone + '@whatsinger.com';
+} else {
+loginEmail = loginEmail.toLowerCase();
 }
-const handleSignup = async () => {
-if(!email || !password) return alert('اكتب الايميل والباسورد');
-const loginEmail = getLoginEmail();
 try {
-const { data } = await supabase.auth.signUp({ email: loginEmail, password });
-if(data?.user) setUser(data.user);
-} catch(e) {}
-setUser({ email: loginEmail });
+const { error } = await supabase.auth.signInWithPassword({email: loginEmail, password});
+if(error) return alert('الرقم او الباسورد غلط');
+} catch(e) { console.log('دخول اوفلاين'); }
+setUser({email: loginEmail});
 setPage('main');
 setActiveTab('chats');
 }
