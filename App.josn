@@ -794,6 +794,7 @@ setZodiac(getZodiac(e.target.value))
 <option value="محافظة أخرى">محافظة أخرى</option>
 <option value="دولة أخرى">دولة أخرى</option>
 </select>
+<PrivacyControl field="moved" label="خصوصية الانتقال" />
 <span style={s.label}>11- الدراسة</span>
 <input style={s.input} placeholder="اسم المدرسة أو الجامعة" value={form.studyPlace || ''} onChange={e => handleChange('studyPlace', e.target.value)} />
 <PrivacyControl field="study" label="خصوصية الدراسة" />
