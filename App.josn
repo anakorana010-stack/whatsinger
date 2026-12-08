@@ -815,9 +815,6 @@ value={form.phone} onChange={e => handleChange('phone', e.target.value)} />
 </button>
 {showMore && (
 <div>
-{/* هنا الـ 14 خانة كلهم زي ما هما */}
-</div>
-)}
 <span style={s.label}>4- بريد الحساب (اختيارى - ممكن تعمله بعدين)</span>
 <input style={s.input} placeholder="rajafelhossine@whatsinger.com" value={form.whatsingerEmail} onChange={e => handleChange('whatsingerEmail', e.target.value)} />
 <PrivacyControl field="email1" label="خصوصية البريد 1" />
@@ -839,7 +836,6 @@ setZodiac(getZodiac(e.target.value))
 <span style={s.label}>8- المحافظة</span>
 <input style={s.input} placeholder="مثال: القاهرة" value={form.governorate || ''} onChange={e => handleChange('governorate', e.target.value)} />
 <PrivacyControl field="governorate" label="خصوصية المحافظة" />
-<input style={s.input} placeholder="مثال: القاهرة" value={form.governorate || ''} onChange={e => handleChange('governorate', e.target.value)} />: القاهرة" value={form.governorate || ''} onChange={e => handleChange('governorate', e.target.value)} />
 <span style={s.label}>9- المركز / الحى </span>
 <input style={s.input} placeholder="مثال: مدينة نصر" value={form.center || ''} onChange={e => handleChange('center', e.target.value)} />
 <PrivacyControl field="center" label="خصوصية المركز" />
@@ -857,14 +853,13 @@ setZodiac(getZodiac(e.target.value))
 <span style={s.label}>11- الدراسة</span>
 <input style={s.input} placeholder="اسم المدرسة أو الجامعة" value={form.studyPlace || ''} onChange={e => handleChange('studyPlace', e.target.value)} />
 <PrivacyControl field="study" label="خصوصية الدراسة" />
-{(form.studyType === 'مدرسة' || form.studyType === 'جامعة') && (
-)}
 <select style={s.input} value={form.studyType || ''} onChange={e => handleChange('studyType', e.target.value)}>
 <option value="">اختر</option>
 <option value="مدرسة">مدرسة</option>
 <option value="جامعة">جامعة</option>
 <option value="خريج">خريج</option>
 <option value="لا أدرس">لا أدرس</option>
+</select>
 <span style={s.label}>12- الجنس</span>
 <select style={s.input} value={form.gender || ''} onChange={e => handleChange('gender', e.target.value)}>
 <option value="">اختر</option>
@@ -885,6 +880,8 @@ setZodiac(getZodiac(e.target.value))
 <span style={s.label}>14- الكنية / اللقب</span>
 <input style={s.input} placeholder="مثال: أبو محمد" value={form.nickname || ''} onChange={e => handleChange('nickname', e.target.value)} />
 <PrivacyControl field="nickname" label="خصوصية الكنية" />
+</div>
+)}
 <button onClick={()=>setCurrentPage('main')}>تخطى - أكمل بعدين</button>
 <button style={s.btn} onClick={handleCreate}>إنشاء الحساب وإرسال الرمز 🚀</button>
 </div>
