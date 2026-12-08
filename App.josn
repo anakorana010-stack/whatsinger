@@ -161,6 +161,7 @@ if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return 'الدلو
 return 'الحوت ♓'
 }
 const [showMore, setShowMore] = useState(false);
+const [showMoreProfile, setShowMoreProfile] = useState(false);
 const [privacy, setPrivacy] = useState({
 phone: 'friends',
 email1: 'friends',
@@ -465,7 +466,7 @@ if(!canSee(field, ownerPrivacy, ownerVisible, relation)) return (
 return <div style={{color:'#FFD700', fontSize:14, padding:'6px 0'}}>{label}: {value}</div>;
 };
 const openProfile = async (userId) => {
-setShowMore(false);
+setShowMoreProfile(false);
 const { data: profile } = await supabase.from('profiles').select('*').eq('id', userId).single()
 const { data: posts } = await supabase.from('posts').select('*').eq('user_id', userId).order('created_at', {ascending:false})
 setProfileUser(profile)
