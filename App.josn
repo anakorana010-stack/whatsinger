@@ -969,9 +969,6 @@ if(currentPage==='profile' && profileUser) return (
 </button>
 {showMore && (
 <>
--- هنا تلزق الـ 7 سطور اللي قصيتهم --
-</>
-)}
 <ProfileField field="governorate" label="📍 المحافظة" value={profileUser.governorate} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="center" label="📍 المركز / الحي" value={profileUser.center} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="moved" label="🚚 انتقلت؟" value={profileUser.moved} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
@@ -979,6 +976,8 @@ if(currentPage==='profile' && profileUser) return (
 <ProfileField field="gender" label="👤 الجنس" value={profileUser.gender} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="status" label="❤️ الحالة" value={profileUser.status} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="nickname" label="🏷️ الكنية" value={profileUser.nickname} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
+</>
+)}
 </div>
 </div>
 );
