@@ -457,7 +457,6 @@ if(myFriends.includes(ownerId)) return 'friend';
 if(friendsOfFriendsIds.includes(ownerId)) return 'friendOfFriend';
 return 'stranger';
 };
-const [showMore, setShowMore] = useState(false);
 const ProfileField = ({field, label, value, ownerPrivacy, ownerVisible, relation}) => {
 if(!value) return null;
 if(!canSee(field, ownerPrivacy, ownerVisible, relation)) return (
@@ -965,7 +964,14 @@ if(currentPage==='profile' && profileUser) return (
 <ProfileField field="birthDate" label="🎂 تاريخ الميلاد" value={profileUser.birthDate} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="zodiac" label="♈ البرج" value={profileUser.zodiac} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="job" label="💼 المهنة" value={profileUser.job} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
-
+<button style={s.btn} onClick={()=>setShowMore(!showMore)}>
+{showMore ? 'اخفاء المزيد ⬆️' : 'عرض المزيد ⬇️'}
+</button>
+{showMore && (
+<>
+-- هنا تلزق الـ 7 سطور اللي قصيتهم --
+</>
+)}
 <ProfileField field="governorate" label="📍 المحافظة" value={profileUser.governorate} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="center" label="📍 المركز / الحي" value={profileUser.center} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="moved" label="🚚 انتقلت؟" value={profileUser.moved} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
