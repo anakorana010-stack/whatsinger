@@ -416,9 +416,8 @@ const acceptRequest = async (reqId, fromId) => {
 await supabase.from('friend_requests').update({status: 'accepted'}).eq('id', reqId)
 // نضيفهم اصحاب في جدول friends
 await supabase.from('friends').insert([{user_id: user.id, friend_id: fromId}, {user_id: fromId, friend_id: user.id}])
-playSound('eyeLaugh')
-loadFriends();
 playSound('eyeLaugh') // ضحكة
+loadFriends();
 }
 // 5. States البروفايل
 const [profileUser, setProfileUser] = useState(null) // اليوزر اللي فاتح بروفايله
@@ -441,10 +440,6 @@ const loadFriends = async (uid) => {
 let myId = uid || user?.id;
 if(!myId) return;
 let { data } = await supabase.from('friends').select('friend_id').eq('user_id', myId);
-
-const loadFriends = async () => {
-if(!user?.id) return;
-let { data } = await supabase.from('friends').select('friend_id').eq('user_id', user.id);
 let ids = (data || []).map(f => f.friend_id);
 setMyFriends(ids);
 if(ids.length > 0){
@@ -452,6 +447,9 @@ let { data: fof } = await supabase.from('friends').select('friend_id').in('user_
 let fofIds = (fof || []).map(f => f.friend_id).filter(id => id !== myId && !ids.includes(id));
 setFriendsOfFriendsIds(fofIds);
 } else {
+setFriendsOfFriendsIds([]);
+}
+};
 setFriendsOfFriendsIds([]);
 }
 };
