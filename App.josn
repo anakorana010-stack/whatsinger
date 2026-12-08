@@ -965,10 +965,10 @@ if(currentPage==='profile' && profileUser) return (
 <ProfileField field="birthDate" label="🎂 تاريخ الميلاد" value={profileUser.birthDate} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="zodiac" label="♈ البرج" value={profileUser.zodiac} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="job" label="💼 المهنة" value={profileUser.job} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
-<button style={s.btn} onClick={()=>setShowMore(!showMore)}>
-{showMore ? 'اخفاء المزيد ⬆️' : 'عرض المزيد ⬇️'}
+<button style={s.btn} onClick={()=>setShowMoreProfile(!showMoreProfile)}
+{showMoreProfile ? 'اخفاء المزيد ⬆️' : 'عرض المزيد ⬇️'}
 </button>
-{showMore && (
+{showMoreProfile && (
 <>
 <ProfileField field="governorate" label="📍 المحافظة" value={profileUser.governorate} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="center" label="📍 المركز / الحي" value={profileUser.center} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
