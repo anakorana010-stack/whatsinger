@@ -416,6 +416,8 @@ const acceptRequest = async (reqId, fromId) => {
 await supabase.from('friend_requests').update({status: 'accepted'}).eq('id', reqId)
 // نضيفهم اصحاب في جدول friends
 await supabase.from('friends').insert([{user_id: user.id, friend_id: fromId}, {user_id: fromId, friend_id: user.id}])
+playSound('eyeLaugh')
+loadFriends();
 playSound('eyeLaugh') // ضحكة
 }
 // 5. States البروفايل
@@ -644,6 +646,7 @@ setUser(data.user)
 if(data.user) {
 setCurrentPage('main')
 loadUserData(data.user.id)
+loadFriends();
 if(data.user.id === ADMIN_ID) setIsAdmin(true)
 }
 })
