@@ -437,6 +437,11 @@ return false;
 // انت مين بالنسبة لصاحب البروفايل؟
 const [myFriends, setMyFriends] = useState([]);
 const [friendsOfFriendsIds, setFriendsOfFriendsIds] = useState([]);
+const loadFriends = async (uid) => {
+let myId = uid || user?.id;
+if(!myId) return;
+let { data } = await supabase.from('friends').select('friend_id').eq('user_id', myId);
+
 const loadFriends = async () => {
 if(!user?.id) return;
 let { data } = await supabase.from('friends').select('friend_id').eq('user_id', user.id);
@@ -444,7 +449,7 @@ let ids = (data || []).map(f => f.friend_id);
 setMyFriends(ids);
 if(ids.length > 0){
 let { data: fof } = await supabase.from('friends').select('friend_id').in('user_id', ids);
-let fofIds = (fof || []).map(f => f.friend_id).filter(id => id !== user.id && !ids.includes(id));
+let fofIds = (fof || []).map(f => f.friend_id).filter(id => id !== myId && !ids.includes(id));
 setFriendsOfFriendsIds(fofIds);
 } else {
 setFriendsOfFriendsIds([]);
@@ -646,7 +651,7 @@ setUser(data.user)
 if(data.user) {
 setCurrentPage('main')
 loadUserData(data.user.id)
-loadFriends();
+loadFriends(data.user.id);
 if(data.user.id === ADMIN_ID) setIsAdmin(true)
 }
 })
