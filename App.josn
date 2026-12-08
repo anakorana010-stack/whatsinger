@@ -450,9 +450,6 @@ setFriendsOfFriendsIds(fofIds);
 setFriendsOfFriendsIds([]);
 }
 };
-setFriendsOfFriendsIds([]);
-}
-};
 const getRelation = (ownerId) => {
 if(!user || !ownerId) return 'stranger';
 if(user.id === ownerId) return 'me';
