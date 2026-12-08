@@ -415,6 +415,13 @@ alert('تم ارسال الطلب يا ملك 👑')
 const acceptRequest = async (reqId, fromId) => {
 await supabase.from('friend_requests').update({status: 'accepted'}).eq('id', reqId)
 // نضيفهم اصحاب في جدول friends
+const getRelation = (ownerId) => {
+if(!user || !ownerId) return 'stranger';
+if(user.id === ownerId) return 'me';
+if(myFriends.includes(ownerId)) return 'friend';
+if(friendsOfFriendsIds.includes(ownerId)) return 'friendOfFriend';
+return 'stranger';
+};
 await supabase.from('friends').insert([{user_id: user.id, friend_id: fromId}, {user_id: fromId, friend_id: user.id}])
 playSound('eyeLaugh') // ضحكة
 }
@@ -436,6 +443,9 @@ return false;
 const getRelation = (ownerId) => {
 if(!user || !ownerId) return 'stranger';
 if(user.id === ownerId) return 'me';
+// لسه هنعمل friendsOfFriends بعدين، دلوقتي صديق ولا غريب
+let isFriend = users.some(u => u.id === ownerId);
+if(isFriend) return 'friend';
 return 'stranger';
 };
 const ProfileField = ({field, label, value, ownerPrivacy, ownerVisible, relation}) => {
@@ -924,6 +934,18 @@ if(currentPage==='profile' && profileUser) return (
 <div style={{color:'#FFD700', fontSize:20, fontWeight:'bold'}}>{profileUser.name}</div>
 <div style={{color:'#FFD700'}}>👑 ⭐ فاضل {profileUser.days_left || 7} ايام للشارة الذهبية</div>
 </div>
+{getRelation(profileUser.id) === 'stranger' && (
+<button style={s.btn} onClick={()=>sendFriendRequest(profileUser.id)}>➕ اضافة صديق</button>
+)}
+{getRelation(profileUser.id) === 'friend' && (
+<div style={{color:'#FFD700', textAlign:'center'}}>👥 صديقك</div>
+)}
+{getRelation(profileUser.id) === 'friendOfFriend' && (
+<>
+<div style={{color:'#FFD700', textAlign:'center'}}>👥👥 صديق صديقك</div>
+<button style={s.btn} onClick={()=>sendFriendRequest(profileUser.id)}>➕ اضافة صديق</button>
+</>
+)}
 <div style={{padding:16}}>
 <ProfileField field="phone" label="📱 رقم الهاتف" value={profileUser.phone} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
 <ProfileField field="email1" label="📧 بريد الحساب" value={profileUser.whatsingerEmail} ownerPrivacy={profileUser.privacy} ownerVisible={profileUser.visible} relation={getRelation(profileUser.id)} />
