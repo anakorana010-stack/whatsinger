@@ -451,6 +451,26 @@ setFriendsOfFriendsIds(fofIds);
 setFriendsOfFriendsIds([]);
 }
 };
+const doBlock = (id, withReport) => {
+if(!id) return;
+if(!window.confirm(withReport ? 'تحظر وتبعت بلاغ للأدمن؟' : 'تحظر الشخص ده؟')) return;
+if(!blockedIds.includes(id)) setBlockedIds(prev => [...prev, id]);
+if(withReport) setReports(prev => [...prev, {id: id, name: profileUser?.name || '', at: new Date().toLocaleString('ar-EG')}]);
+alert(withReport ? 'اتحظر واتبعت بلاغ للأدمن ⛔📢' : 'اتحظر ⛔');
+setCurrentPage('main');
+};
+const blockUser = (id) => doBlock(id, false);
+const blockAndReport = (id) => doBlock(id, true);
+const unblockUser = (id) => {
+setBlockedIds(prev => prev.filter(x => x !== id));
+alert('اتشال الحظر ✅');
+};
+const deleteChat = () => {
+if(!window.confirm('تمسح المحادثة دي عندك بس؟')) return;
+setMessages([]);
+if(user?.email) saveChatsForUser(user.email, []);
+alert('المحادثة اتمسحت عندك بس 🗑️');
+};
 const getRelation = (ownerId) => {
 if(!user || !ownerId) return 'stranger';
 if(user.id === ownerId) return 'me';
@@ -458,6 +478,8 @@ if(myFriends.includes(ownerId)) return 'friend';
 if(friendsOfFriendsIds.includes(ownerId)) return 'friendOfFriend';
 return 'stranger';
 };
+const [blockedIds, setBlockedIds] = useState([]);
+const [reports, setReports] = useState([]);
 const ProfileField = ({field, label, value, ownerPrivacy, ownerVisible, relation}) => {
 if(!value) return null;
 if(!canSee(field, ownerPrivacy, ownerVisible, relation)) return (
@@ -953,6 +975,18 @@ if(currentPage==='profile' && profileUser) return (
 <>
 <div style={{color:'#FFD700', textAlign:'center'}}>👥👥 صديق صديقك</div>
 <button style={s.btn} onClick={()=>sendFriendRequest(profileUser.id)}>➕ اضافة صديق</button>
+{getRelation(profileUser.id) === 'blocked' && (
+<>
+<div style={{color:'#FF3B30', textAlign:'center'}}>⛔ محظور</div>
+<button style={s.btn} onClick={()=>unblockUser(profileUser.id)}>فك الحظر ✅</button>
+</>
+)}
+{getRelation(profileUser.id) !== 'me' && getRelation(profileUser.id) !== 'blocked' && (
+<>
+<button style={{...s.btn, background:'#FF3B30'}} onClick={()=>blockUser(profileUser.id)}>⛔ حظر</button>
+<button style={{...s.btn, background:'#FFA500'}} onClick={()=>blockAndReport(profileUser.id)}>⛔📢 حظر وابلاغ</button>
+</>
+)}
 </>
 )}
 <div style={{padding:16}}>
@@ -1159,7 +1193,10 @@ if(page==='main' && activeTab==='chats') return (
 <div style={{fontSize:12}}>سبيكة موثقة متصلة - محفوظة</div>
 <div style={{fontSize:11}}>اخر ظهور يوم الجمعة 1 مايو 2026</div>
 </div>
+<div style={{display:'flex', gap:10, alignItems:'center'}}>
+<div onClick={deleteChat}>🗑️</div>
 <div onClick={()=>setPage('settings')}>⚙️</div>
+</div>
 </div>
 {renderChats()}
 {renderBottomNav()}
