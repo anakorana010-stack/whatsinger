@@ -34,7 +34,7 @@ warn:{flex:1,padding:8,background:'#FFA500',border:'none',borderRadius:8,fontWei
 footer:{position:'fixed',bottom:0,left:0,right:0,padding:10,textAlign:'center',fontWeight:900,color:'#000'},
 modal:{position:'fixed',top:0,left:0,right:0,bottom:0,background:'rgba(0,0,0,0.8)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:1000},
 modalContent:{padding:20,borderRadius:12,border:'3px solid',width:'90%',maxWidth:400},
-transBtn:{background:'transparent',border:'none',color:'#000',textDecoration:'underline',cursor:},
+transBtn:{background:'transparent',border:'none',color:'#000',textDecoration:'underline',cursor:'pointer'},
 backBtn:{padding:'8px 14px',background:'#FFD700',border:'none',borderRadius:8,fontWeight:900,cursor:'pointer',color:'#000'},
 }
 const c = { bg: '#000', card: '#000', main: '#FFD700', text: '#FFD700' }
