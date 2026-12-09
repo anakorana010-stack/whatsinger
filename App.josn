@@ -435,7 +435,7 @@ if(p === 'friendsOfFriends') return relation === 'me' || relation === 'friend' |
 return false;
 };
 // انت مين بالنسبة لصاحب البروفايل؟
-const [myFriends, setMyFriends] = useState([]);
+
 const [friendsOfFriendsIds, setFriendsOfFriendsIds] = useState([]);
 const loadFriends = async (uid) => {
 let myId = uid || user?.id;
@@ -474,13 +474,14 @@ alert('المحادثة اتمسحت عندك بس 🗑️');
 const getRelation = (ownerId) => {
 if(!user || !ownerId) return 'stranger';
 if(user.id === ownerId) return 'me';
+const [myFriends, setMyFriends] = useState([]);
 if(myFriends.includes(ownerId)) return 'friend';
 if(friendsOfFriendsIds.includes(ownerId)) return 'friendOfFriend';
 return 'stranger';
 };
 const [blockedIds, setBlockedIds] = useState([]);
 const [reports, setReports] = useState([]);
-const ProfileField = ({field, label, value, ownerPrivacy, ownerVisible, relation}) => {
+const [myFriends, setMyFriends] = useState([]);
 if(!value) return null;
 if(!canSee(field, ownerPrivacy, ownerVisible, relation)) return (
 <div style={{color:'#888', fontSize:13, padding:'6px 0'}}>🔒 {label}: مخفي</div>
@@ -975,6 +976,8 @@ if(currentPage==='profile' && profileUser) return (
 <>
 <div style={{color:'#FFD700', textAlign:'center'}}>👥👥 صديق صديقك</div>
 <button style={s.btn} onClick={()=>sendFriendRequest(profileUser.id)}>➕ اضافة صديق</button>
+</>
+)}
 {getRelation(profileUser.id) === 'blocked' && (
 <>
 <div style={{color:'#FF3B30', textAlign:'center'}}>⛔ محظور</div>
@@ -985,8 +988,6 @@ if(currentPage==='profile' && profileUser) return (
 <>
 <button style={{...s.btn, background:'#FF3B30'}} onClick={()=>blockUser(profileUser.id)}>⛔ حظر</button>
 <button style={{...s.btn, background:'#FFA500'}} onClick={()=>blockAndReport(profileUser.id)}>⛔📢 حظر وابلاغ</button>
-</>
-)}
 </>
 )}
 <div style={{padding:16}}>
